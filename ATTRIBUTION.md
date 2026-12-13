@@ -19,6 +19,25 @@ bundled fonts, consent module and other tools named in that notice are outside t
 [OpenAI Product Design](https://github.com/openai/plugins/blob/main/plugins/product-design/skills/design-qa/SKILL.md)
 informs how Minder Web Studio compares reference captures.
 
+## Applied source notices
+
+Apache-licensed adaptations carry visible change notices in the affected instructions.
+The new material in this repository is offered under MIT. Upstream material retains its
+applicable terms and the included attribution files apply when redistributing it.
+
+- Anthropic Frontend Design contributes subject and content direction to
+  [design decisions](skills/minder-web-studio/reference/design-decisions.md),
+  [copy](skills/minder-web-studio/reference/copy.md), and
+  [visual critique](skills/minder-web-studio/reference/anti-slop.md).
+- Impeccable's [animate](https://github.com/pbakaus/impeccable/blob/44c27a72af98394c32691ba79358811bff86bde6/skill/reference/animate.md),
+  [layout](https://github.com/pbakaus/impeccable/blob/44c27a72af98394c32691ba79358811bff86bde6/skill/reference/layout.md),
+  [typeset](https://github.com/pbakaus/impeccable/blob/44c27a72af98394c32691ba79358811bff86bde6/skill/reference/typeset.md),
+  and [colorize](https://github.com/pbakaus/impeccable/blob/44c27a72af98394c32691ba79358811bff86bde6/skill/reference/colorize.md)
+  inform the corresponding [Web Studio references](skills/minder-web-studio/reference/).
+  The later critique informs the [polish pass](skills/minder-web-studio/procedures/polish-pass.md).
+- Modern Web Guidance contributes to the [implementation contracts](skills/minder-web-studio/reference/contracts/).
+  Linked standards and articles remain separate references.
+
 ## Optional integrations
 
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/a1f412b4217817b7a6425351b3e8611aa1c4489e)

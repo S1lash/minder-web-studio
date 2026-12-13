@@ -1,6 +1,6 @@
 # Copy Reference — Writing in Design
 
-<!-- Adapted from Anthropic Frontend Design. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Anthropic Frontend Design under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Words are design material, not an afterthought filled in once the layout is done. Copy quality is
 as load-bearing as spacing or color — a well-composed page with generic copy still reads as a

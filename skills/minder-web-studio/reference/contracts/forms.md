@@ -1,6 +1,6 @@
 # Forms Contract
 
-<!-- Adapted from Modern Web Guidance. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Modern Web Guidance under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../../ATTRIBUTION.md).
 
 Use this for form input, submission and recovery.
 

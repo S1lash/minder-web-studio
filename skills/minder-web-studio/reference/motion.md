@@ -1,6 +1,6 @@
 # Motion Reference
 
-<!-- Adapted from Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 The single source of truth for animation decisions: whether to animate, how fast, what easing,
 what technique, and how to keep it performant and accessible. Synthesizes emil-design-eng +

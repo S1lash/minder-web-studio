@@ -1,6 +1,6 @@
 # Typography Reference
 
-<!-- Adapted from Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Use this reference to choose or adjust type when a typography decision is open. The project
 and its content supply the baseline. Static font findings prompt review of open choices.

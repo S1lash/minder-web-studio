@@ -1,6 +1,6 @@
 # Anti-Slop Reference
 
-<!-- Adapted from Anthropic Frontend Design and Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Anthropic Frontend Design and Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Use this lens when the visual or editorial treatment is part of the task. A repeated motif,
 palette, layout or phrase is a reason to inspect the design's intent. Keep treatments that fit

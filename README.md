@@ -19,16 +19,20 @@ describe the optional local profile.
 
 ### Claude Code
 
-Check out the desired release. Add its checkout as the marketplace and install the plugin.
+Check out the desired release. Run the installer from its root with Node 22 or later:
 
-```
-/plugin marketplace add /absolute/path/to/checkout
-/plugin install minder-web-studio@minder-web-studio-marketplace
+```sh
+node scripts/install-claude.mjs
 ```
 
-Invoke `/minder-web-studio:minder-web-studio` or the short `/minder-web-studio` alias when that
-name is free. For a focused motion audit or vocabulary question use
-`/minder-web-studio:motion-review`.
+Open a fresh session. Invoke `/minder:web-studio` for authoring and interface work or
+`/minder:web-studio:motion-review` for a focused motion review. The installer uses
+`CLAUDE_CONFIG_DIR` when set. It writes the Claude entries from the portable skills and
+installs their relative resources together.
+
+For an installed 1.0.0 marketplace build, remove that plugin in the scope where you
+installed it as part of the switch, then use the script above. Run one installation
+mode per runtime.
 
 ### Codex
 
@@ -55,10 +59,10 @@ resources and helper scripts. Use Node 22 or later for the helper and maintainer
 
 ## Update
 
-Switch the shared checkout to the desired release. Refresh the local marketplace and use
-`/plugin update minder-web-studio@minder-web-studio-marketplace` in Claude Code. Start fresh Claude Code
-and Codex sessions to confirm the new version is loaded. If more than one frontend design
-skill is active, invoke Minder Web Studio explicitly for predictable routing.
+Switch the shared checkout to the desired release. Run `node scripts/install-claude.mjs`
+again for Claude Code and keep the Codex links aimed at the shared checkout. Start fresh
+sessions to pick up the version. For Claude, `node scripts/install-claude.mjs --check`
+verifies the current entries against the checkout.
 
 ## Project state and verification
 

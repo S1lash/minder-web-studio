@@ -1,6 +1,6 @@
 # Layout Reference
 
-<!-- Adapted from Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Spacing, rhythm, and structural mechanics — the token discipline that keeps a page from feeling
 "random" even when no one consciously notices the scale behind it.

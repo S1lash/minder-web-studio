@@ -27,6 +27,11 @@ section in the [local owner context](authoring-preferences.md#local-owner-contex
 the installation. Read its skill and the relevant
 mode or viewer reference for schema, supported exports, network behavior and verification.
 Follow the audience's requirements for hand-drawn diagrams, asset rights and visual identity.
+Before sharing output that includes viewer code, preserve the license from the exact
+renderer version and its applicable third-party notices. Carry them with the HTML or
+in its delivery bundle. Preserve embedded font notices and check the permissions of
+any marks, fonts, or source artwork the output actually uses. An inline frame and a
+standalone viewer both distribute their included code.
 
 Prefer a local supported export for a static figure. For executable HTML, treat the viewer as
 its own document. Use the installed tool's documented embedding mode and a sandboxed iframe

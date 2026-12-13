@@ -1,6 +1,6 @@
 # Accessibility Contract
 
-<!-- Adapted from Modern Web Guidance. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Modern Web Guidance under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../../ATTRIBUTION.md).
 
 Use the project's accessibility requirements. For web content, consult the applicable
 [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/) and check the behavior in the affected states.

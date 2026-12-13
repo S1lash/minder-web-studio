@@ -1,6 +1,6 @@
 # Performance Contract
 
-<!-- Adapted from Modern Web Guidance. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Modern Web Guidance under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../../ATTRIBUTION.md).
 
 Start with the affected journey and the user's device and network conditions. Trace delayed
 reading, input or feedback to an observed cause before changing preload, rendering or layout.

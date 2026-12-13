@@ -1,6 +1,6 @@
 # Design Decisions
 
-<!-- Adapted from Anthropic Frontend Design. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Anthropic Frontend Design under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Use this when more than one credible intervention could change the outcome or when several
 techniques might interact. The ordinary finish for an isolated edit is its verified delta.

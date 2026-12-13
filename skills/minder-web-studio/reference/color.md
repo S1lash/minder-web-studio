@@ -1,6 +1,6 @@
 # Color Reference
 
-<!-- Adapted from Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Use the color space and tokens the target already uses. OKLCH is useful when deriving a new
 palette and comparing perceived lightness. The approved roles and measured contrast guide the

@@ -1,6 +1,6 @@
 # Polish Pass
 
-<!-- Adapted from Impeccable. Web Studio revised the text and examples. See ATTRIBUTION.md. -->
+> Adapted from Impeccable under Apache-2.0. Minder Web Studio revised the text and examples. [Source revisions and notices](../../../ATTRIBUTION.md).
 
 Select the lenses that apply to the changed surface. Use the
 [pipeline verification](../reference/pipeline.md#verification) for behavior and evidence.

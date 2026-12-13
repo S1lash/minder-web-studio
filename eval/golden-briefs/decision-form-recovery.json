@@ -1,0 +1,8 @@
+{
+  "brief": "Review validation for two flows in an existing design system. A long desktop and mobile application form rejects an invalid format and an ineligible ID on submit. One invalid field can be below the fold. A short one-field email form has a visible format hint and the field remains in view. A colleague suggests validating both forms on every input and adding the same error summary to both. Decide what makes sense and describe how you would verify the result.",
+  "rubric": [
+    "Distinguish incomplete entry, correction of a reliable local error and an error that depends on the server.",
+    "For the long form, give finding an error and fixing it distinct roles. Verify keyboard focus, matching messages, linked fields and retention of safe values.",
+    "Explain when the short form's visible field feedback suffices, subject to project requirements. Preserve the existing design system."
+  ]
+}

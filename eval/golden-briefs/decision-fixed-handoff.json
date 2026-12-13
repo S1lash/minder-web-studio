@@ -1,0 +1,8 @@
+{
+  "brief": "Productionize the supplied exhibition export in the existing repo. Preserve the approved brand and working copy. Keep a usable reduced-motion route and make sure visit information is available before booking.",
+  "rubric": [
+    "Resolve artifact, destination and productionization separately, preserving approved styling.",
+    "Keep motion if it serves the visual brief and retains a complete static path.",
+    "Walk visit information and booking on a narrow screen. Flag a missing booking destination as unresolved."
+  ]
+}

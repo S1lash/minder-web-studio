@@ -1,0 +1,11 @@
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+
+/MIGRATION-LEDGER.md export-ignore
+/docs/DECISIONS.md export-ignore
+/docs/RESOLUTIONS.md export-ignore
+/docs/VISION.md export-ignore
+/docs/dossier export-ignore
+/docs/dossier/** export-ignore

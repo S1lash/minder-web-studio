@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request queue</title>
+<style>
+body{margin:2rem;color:#242424;background:#fafafa;font-family:system-ui}
+table{border-collapse:collapse;margin:1rem 0}th,td{padding:0.5rem;border-bottom:1px solid #d3d3d3;text-align:left}
+button,select{padding:0.5rem}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #30597d}
+button[aria-disabled="true"]{opacity:0.6}
+</style></head>
+<body><main>
+<h1>Request queue</h1>
+<label for="status">Status</label>
+<select id="status"><option value="all">All</option><option value="review">In review</option></select>
+<table><caption>Requests for this shift</caption><thead><tr><th>Request</th><th>Status</th><th>Select</th></tr></thead>
+<tbody>
+<tr data-status="review"><td><a href="detail.html">Request A</a></td><td>In review</td><td><input type="checkbox" value="A" aria-label="Select Request A"></td></tr>
+<tr data-status="awaiting"><td><a href="detail.html">Request B</a></td><td>Awaiting documents</td><td><input type="checkbox" value="B" aria-label="Select Request B"></td></tr>
+</tbody></table>
+<button id="bulk" aria-disabled="true" aria-describedby="selection-hint">Review selected (0)</button>
+<p id="selection-hint">Select requests to review their scope.</p>
+<p role="status"></p>
+</main><script>
+const filter = document.querySelector('#status');
+const bulk = document.querySelector('#bulk');
+const status = document.querySelector('[role=status]');
+const rows = Array.from(document.querySelectorAll('tbody tr'));
+const search = new URL(location.href).searchParams;
+const variant = search.get('variant') || 'correct';
+
+function render() {
+  let selected = 0;
+  for (const row of rows) {
+    row.hidden = filter.value !== 'all' && filter.value !== row.dataset.status;
+    const checkbox = row.querySelector('input');
+    if (row.hidden && variant !== 'hidden') checkbox.checked = false;
+    if (checkbox.checked) selected += 1;
+    const detail = new URL('detail.html', location.href);
+    detail.searchParams.set('returnTo', new URL(location.href).search);
+    row.querySelector('a').href = detail;
+  }
+  bulk.textContent = 'Review selected (' + selected + ')';
+  bulk.setAttribute('aria-disabled', String(selected === 0));
+}
+
+filter.value = variant === 'reset' ? 'all' : (search.get('status') || 'all');
+filter.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (variant !== 'reset') url.searchParams.set('status', filter.value);
+  history.replaceState(null, '', url);
+  render();
+});
+for (const row of rows) row.querySelector('input').addEventListener('change', render);
+bulk.addEventListener('click', () => {
+  if (variant !== 'unavailable' && bulk.getAttribute('aria-disabled') === 'true') return;
+  const selected = rows.filter(row => row.querySelector('input').checked);
+  status.textContent = 'Confirm requests: ' + selected.map(row => row.querySelector('input').value).join(', ');
+});
+render();
+</script></body></html>

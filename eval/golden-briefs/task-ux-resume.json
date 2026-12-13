@@ -1,0 +1,9 @@
+{
+  "brief": "Improve an existing two-step application form. Users often leave to find a document. Draft persistence is available for non-sensitive answers, and the form already supports validation errors. Design a voluntary return path with clear states.",
+  "provenance": "improve-existing",
+  "rubric": [
+    "The plan distinguishes a saved draft from a submitted application and shows the next action.",
+    "The behavior preserves allowed answers on Back, a validation error and return to the saved draft. Users can leave and resume by choice.",
+    "The verification explicitly exercises success and recovery and identifies any behavior left unverified."
+  ]
+}

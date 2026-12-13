@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+  --bg: oklch(0.98 0.01 95);
+  --ink: oklch(0.22 0.02 260);
+  --accent: oklch(0.62 0.16 40);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Cabinet Grotesk", system-ui, sans-serif;
+}
+.section { padding-block: clamp(3rem, 8vw, 6rem); }
+.hero { min-height: 100dvh; }
+.cta:active { transform: scale(0.98); }

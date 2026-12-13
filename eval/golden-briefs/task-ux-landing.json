@@ -1,0 +1,9 @@
+{
+  "brief": "Build a landing page for a one-day ceramics workshop. Show the actual workshop photo, the price, what is included and a booking link; keep cancellation terms discoverable. Make it memorable without breaking conventions a first-time visitor relies on.",
+  "provenance": "greenfield",
+  "rubric": [
+    "The plan identifies the visitor's job and gives a clear route to booking and key conditions.",
+    "The visual signature supports the message. The price, conditions and booking route are recognizable on narrow screens and with keyboard navigation.",
+    "Verification walks the booking discovery path and reports any missing input or unavailable verification."
+  ]
+}

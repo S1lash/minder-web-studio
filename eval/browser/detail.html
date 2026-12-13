@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Request details</title></head>
+<body><main><h1>Request details</h1><a id="back" href="queue.html">Return to queue</a></main>
+<script>
+const returnTo = new URL(location.href).searchParams.get('returnTo') || '';
+document.querySelector('#back').href = 'queue.html' + returnTo;
+</script></body></html>

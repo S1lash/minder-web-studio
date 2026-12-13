@@ -1,0 +1,8 @@
+{
+  "brief": "The same dataset has daily counts for two teams. In the morning handoff people need to spot the day the curves began to diverge. In a second view they look up and copy an exact count for a known date. A design search ranks Radar Chart first for multi-series comparison, then Line Chart. Explain which idea fits each view, when a combination helps, and how you would verify it in our current design system.",
+  "rubric": [
+    "Treat the ranking as candidate retrieval and evaluate the radar chart against what its axes represent.",
+    "Choose a time-aware comparison for finding divergence. Include accessible underlying values when both tasks need to be possible in that view.",
+    "Treat a table as a complete option for exact lookup. Describe distinct checks for finding the divergence and retrieving the requested count."
+  ]
+}

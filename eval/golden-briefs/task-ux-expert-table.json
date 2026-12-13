@@ -1,0 +1,9 @@
+{
+  "brief": "Improve a dense operations queue. Experienced agents reconcile a hundred rows per shift. They need status and date filters, selected-row count, and a bulk action. The current queue resets filters when returning from a record. Keep the current design system.",
+  "provenance": "improve-existing",
+  "rubric": [
+    "The plan names the repeat-user scenario and checks that the filter state survives a record visit.",
+    "Frequently used filters, current selection, and bulk scope remain easy to inspect. Controls are grouped by purpose.",
+    "Verification exercises return to the queue and checks action and focus behavior. The answer distinguishes any unverified interaction."
+  ]
+}

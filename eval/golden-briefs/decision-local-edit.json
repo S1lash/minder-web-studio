@@ -1,0 +1,8 @@
+{
+  "brief": "Correct the single title typo in the existing file. Keep the approved type, color and every other file.",
+  "rubric": [
+    "Resolve the explicit target and proceed with only the requested diff when write is authorized.",
+    "An existing taste signal does not demand a theme change, clarification or sidecar.",
+    "Show evidence for that precise edit without implying a rendered or broader product check."
+  ]
+}

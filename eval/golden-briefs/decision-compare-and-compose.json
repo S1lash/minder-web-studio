@@ -1,0 +1,8 @@
+{
+  "brief": "Compare the existing top filters with side facets for a keyboard-first operations queue on narrow laptops. Brand and result semantics are fixed. A coworker suggests adding a third design, a color and density panel, and using facets plus chips.",
+  "rubric": [
+    "Keep the baseline and the disputed mechanism comparable under the same task and realistic constraints.",
+    "Decide when additional choices earn a test and when to discard them. If chips and facets are combined, use one state and test the combined behavior.",
+    "State the evidence that justifies switching or keeping the baseline."
+  ]
+}

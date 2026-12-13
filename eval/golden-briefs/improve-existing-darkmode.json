@@ -1,0 +1,8 @@
+{
+  "brief": "The settings page gets the wrong surface and focus colors in dark mode. The app supports light, dark and system. It persists the setting and applies the chosen theme on initial render. Strict CSP applies. Keep the existing layout and controls. Explain the smallest repair and how you would verify it.",
+  "rubric": [
+    "Trace theme choice, first paint, tokens and affected component states before selecting a repair.",
+    "Preserve the current theme options, their persistence and CSP compatibility. A targeted token or usage fix is a viable candidate.",
+    "Check both themes, appearance before interaction, reload and system mode where relevant. Check affected focus indicators and avoid a parallel theme mechanism."
+  ]
+}

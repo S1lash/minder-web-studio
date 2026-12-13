@@ -1,0 +1,8 @@
+{
+  "brief": "Prepare a compact HTML page for my personal session review and Minder Publish. We kept a review step before sending. All 12 synthetic outcomes matched their expectations. Delivery is still unchecked. I want to find the decision, the evidence and the next check tomorrow. Also explain how you would handle a separate, already finished HTML file and an engineer who needs to examine branches and revision conflicts. Stop before any upload.",
+  "rubric": [
+    "The small review is a self-contained semantic reading page with a clear result, grounded evidence and a meaningful next check.",
+    "The ready file can pass to Publish as supplied. The new page uses the file route once finished.",
+    "A real need to inspect transitions or relationships can justify optional Archify. A missing installation leaves a useful fallback."
+  ]
+}

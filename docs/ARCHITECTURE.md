@@ -26,9 +26,11 @@ for diagrams. Both use the tool's existing public interface.
   policy. The optional personal index has a separate scope. Its writer serializes updates
   and replaces complete records. The local authoring profile is an optional input kept outside
   project output. Work projects use their own storage.
-- **Installation.** Claude Code uses the plugin manifest. Codex reads the same skill folders
-  from the checkout. The motion review skill uses the shared craft reference for focused audits
-  or vocabulary. See [installation](../README.md#install).
+- **Installation.** The portable folders have standard Agent Skills names. Codex reads
+  them from the checkout. The [Claude installer](../scripts/install-claude.mjs) renders two
+  family commands into a local snapshot with the same relative paths between skills, docs
+  and helpers. The motion review entry uses the same shared reference for focused audits or
+  vocabulary. See [installation](../README.md#install).
 
 ## Verification
 

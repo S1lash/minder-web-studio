@@ -6,7 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const source = fileURLToPath(new URL('../', import.meta.url));
-const config = path.resolve(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'));
+const configPath = path.resolve(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'));
+const config = fs.existsSync(configPath) ? fs.realpathSync(configPath) : configPath;
 const skills = path.join(config, 'skills');
 const store = path.join(config, 'minder-web-studio', 'versions');
 const payload = ['AGENTS.md', 'ATTRIBUTION.md', 'LICENSE', 'LICENSES', 'README.md', 'docs', 'package.json', 'scripts', 'skills'];

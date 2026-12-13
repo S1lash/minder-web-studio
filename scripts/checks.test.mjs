@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -142,4 +142,30 @@ test('literal source findings keep their line and flag dangling form labels', (t
   assert.equal(result.status, 1);
   assert.deepEqual(JSON.parse(result.stdout).map(({rule, line}) => [rule, line]).sort(),
     [['field-label', 4], ['field-label', 5], ['innerHTML-dynamic', 7]]);
+});
+
+test('Claude installation renders family commands and preserves an unrelated entry', (t) => {
+  const config = join(fixture(t)('config-marker', ''), '..', 'claude-config');
+  const install = (...args) => spawnSync(process.execPath, [helper('install-claude.mjs'), ...args], {
+    encoding: 'utf8', env: { ...process.env, CLAUDE_CONFIG_DIR: config },
+  });
+  const windows = process.platform === 'win32';
+  const mainName = windows ? 'minder-web-studio-skill' : 'minder:web-studio';
+  const reviewName = windows ? 'minder-web-studio-motion-review-skill' : 'minder:web-studio:motion-review';
+  const main = join(config, 'skills', mainName);
+  const review = join(config, 'skills', reviewName);
+  mkdirSync(review, { recursive: true });
+  writeFileSync(join(review, 'SKILL.md'), 'unmanaged example\n');
+  assert.equal(install().status, 1);
+  assert.equal(existsSync(main), false);
+  assert.equal(readFileSync(join(review, 'SKILL.md'), 'utf8'), 'unmanaged example\n');
+  rmSync(review, { recursive: true });
+  const first = install();
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(readFileSync(join(main, 'SKILL.md'), 'utf8'), /^name: minder:web-studio$/m);
+  assert.match(readFileSync(join(review, 'SKILL.md'), 'utf8'), /^name: minder:web-studio:motion-review$/m);
+  assert(existsSync(join(realpathSync(main), '../../scripts/context.mjs')));
+  assert(existsSync(join(realpathSync(review), '../minder-web-studio/reference/motion.md')));
+  assert.equal(install('--check').status, 0);
+  assert.equal(install().status, 0);
 });

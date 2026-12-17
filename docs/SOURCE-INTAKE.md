@@ -40,10 +40,13 @@ when there is different evidence, a new constraint or a concrete failure.
 - **Reference or example.** Link to the applicable source or keep a synthetic example when
   the material changes the options worth considering. A local application can resolve the
   current task without changing the shared package.
-- **Adapted practice.** Change the smallest existing decision step when evidence supports a
+- **Adapted practice.** Before adapting, check if an original specialist can do the job
+  directly. Inspect its current entry and dependencies. Keep executable workflows with
+  their authors. Change the smallest existing decision step when evidence supports a
   repeatable improvement. Include a boundary, an alternative, and a way to tell them apart.
   Confirmed personal preferences belong in the owner's memory or profile workflow.
-- **Optional capability.** Reuse or wrap a provider for a recurring, bounded job. Check the
+- **Optional capability.** Use [the original workflow](../skills/minder-web-studio/reference/sources.md#work-with-a-specialist)
+  for a bounded job. Add an adapter only for a demonstrated interface gap. Check the
   exact version and rights, minimum inputs, output, failures and update path. Record
   material that is adapted or distributed in [Attribution](../ATTRIBUTION.md). Consider an
   upstream fix or a fork when recurring demand justifies maintaining the difference.

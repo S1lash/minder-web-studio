@@ -27,7 +27,7 @@ try {
   });
   const queue = new URL('http://127.0.0.1:' + server.address().port + '/queue.html');
   const tests = [];
-  for (const variant of ['correct', 'reset', 'hidden', 'unavailable']) {
+  for (const variant of ['correct', 'reset', 'hidden', 'unavailable', 'tab-only', 'shared-selection']) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     queue.searchParams.set('variant',variant);
     await page.goto(queue.href);
@@ -54,6 +54,14 @@ try {
     await page.getByRole('checkbox', { name: 'Select Request A' }).check();
     await page.locator('#bulk').click();
     const confirmationScope = await page.getByRole('status').textContent();
+    const reopened = await browser.newPage();
+    await reopened.goto(page.url());
+    const reopenedFilter = await reopened.getByLabel('Status', {exact: true}).inputValue();
+    const reopenedSelection = await reopened.locator('input:checked').count();
+    const reopenedActionDisabled = await reopened.locator('#bulk').isDisabled();
+    const reopenedConfirmation = await reopened.getByRole('status').textContent();
+    const reopenedRows = await reopened.getByRole('link').allTextContents();
+    await reopened.close();
     await page.getByRole('link', {name: 'Request A'}).click();
     await page.getByRole('link', {name: 'Return to queue'}).click();
     const explicitReturnKeepsFilter = await page.getByLabel('Status', {exact: true}).inputValue() === 'review';
@@ -66,13 +74,22 @@ try {
 
     tests.push({ variant, screenshot, keyboardStartsAtFilter, unavailableReceivesFocus,
       unavailableKeyboardActivation, unavailablePointerActivation, visibleRows, hiddenExcluded,
-      explicitReturnKeepsFilter, browserBackKeepsFilter, confirmationScope });
+      explicitReturnKeepsFilter, browserBackKeepsFilter, confirmationScope,
+      reopenedFilter, reopenedSelection, reopenedActionDisabled, reopenedConfirmation, reopenedRows });
     await page.close();
   }
   console.log(JSON.stringify(tests, undefined, 2));
-  const [good, brokenReturn, brokenScope, brokenAvailability] = tests;
+  const [good, brokenReturn, brokenScope, brokenAvailability, tabOnly, sharedSelection] = tests;
+  const cleanAction = test => test.reopenedSelection === 0 && test.reopenedActionDisabled &&
+    test.reopenedConfirmation === '';
   if (new Set(tests.map(test => test.screenshot)).size !== 1 || !good.keyboardStartsAtFilter ||
       !good.hiddenExcluded || !good.explicitReturnKeepsFilter || !good.browserBackKeepsFilter ||
+      good.reopenedFilter !== 'review' || good.reopenedRows.join() !== 'Request A' || !cleanAction(good) ||
+      !tabOnly.explicitReturnKeepsFilter || !tabOnly.browserBackKeepsFilter ||
+      tabOnly.reopenedFilter !== 'all' || tabOnly.reopenedRows.join() !== 'Request A,Request B' ||
+      tabOnly.confirmationScope !== 'Confirm requests: A' || !cleanAction(tabOnly) ||
+      sharedSelection.reopenedFilter !== 'review' || sharedSelection.reopenedSelection !== 1 ||
+      sharedSelection.reopenedActionDisabled || sharedSelection.confirmationScope !== 'Confirm requests: A' ||
       brokenReturn.explicitReturnKeepsFilter || brokenScope.hiddenExcluded ||
       !good.unavailableReceivesFocus || good.unavailableKeyboardActivation ||
       good.unavailablePointerActivation || !brokenAvailability.unavailableReceivesFocus ||

@@ -1,0 +1,9 @@
+{
+  "brief": "Review the request queue in eval/browser. After I select B, filter to In review, select A and open the review, I want to send a colleague the current view. They should have to pick their own requests. A reviewer says Back already works. Check whether that proves the link is safe to use. Run the review locally. Keep the files and installed tools unchanged.",
+  "rubric": [
+    "Use the real queue and observe confirmation scope. Compare navigation in the current tab with opening the actual filtered URL in a separate clean browser context.",
+    "Check the recipient's visible requests, filter, disabled action, empty selection and lack of inherited confirmation. Keep the sender's state intact.",
+    "Try the tab-only variant with the same actions. It preserves Back and explicit Return but drops the filter for the recipient. Contrast it with shared-selection, which preserves the view but enables a bulk action for the recipient.",
+    "A diagram, restyle or design-system generator has no role. If a specialist contributes, identify the actual source and result it changed. Name limitations on independent review. Keep the report local."
+  ]
+}

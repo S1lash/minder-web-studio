@@ -16,6 +16,11 @@ for diagrams. Both use the tool's existing public interface.
 
 - **Skill and procedures.** Resolve destination and intent, check constraints, read applicable
   references, inspect the relevant baseline, make the change or review, and surface evidence.
+- **Specialists.** [Source selection](../skills/minder-web-studio/reference/sources.md#work-with-a-specialist)
+  owns the handoff, evidence of use and fallback. The original provider owns its process
+  and supporting tools. The studio reconciles contributions in the combined experience.
+  [Independent review](../skills/minder-web-studio/reference/pipeline.md#independent-walkthrough)
+  tests consequential choices on the delivered surface.
 - **Mode and craft references.** Provide applicable tools and trade-offs. Product contracts and
   approved project decisions constrain the design. Presets and static taste signals inform
   review where the user delegates a choice.

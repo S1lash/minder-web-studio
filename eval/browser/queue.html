@@ -42,10 +42,19 @@ function render() {
   bulk.setAttribute('aria-disabled', String(selected === 0));
 }
 
-filter.value = variant === 'reset' ? 'all' : (search.get('status') || 'all');
+if (variant === 'shared-selection' && search.has('selected')) {
+  for (const row of rows) {
+    const checkbox = row.querySelector('input');
+    checkbox.checked = search.getAll('selected').includes(checkbox.value);
+  }
+}
+const tabOnly = variant === 'tab-only';
+const savedFilter = tabOnly ? sessionStorage.getItem('status') : search.get('status');
+filter.value = variant === 'reset' ? 'all' : (savedFilter || 'all');
 filter.addEventListener('change', () => {
   const url = new URL(location.href);
-  if (variant !== 'reset') url.searchParams.set('status', filter.value);
+  if (tabOnly) sessionStorage.setItem('status', filter.value);
+  else if (variant !== 'reset') url.searchParams.set('status', filter.value);
   history.replaceState(null, '', url);
   render();
 });
@@ -53,6 +62,12 @@ for (const row of rows) row.querySelector('input').addEventListener('change', re
 bulk.addEventListener('click', () => {
   if (variant !== 'unavailable' && bulk.getAttribute('aria-disabled') === 'true') return;
   const selected = rows.filter(row => row.querySelector('input').checked);
+  if (variant === 'shared-selection') {
+    const url = new URL(location.href);
+    url.searchParams.delete('selected');
+    for (const row of selected) url.searchParams.append('selected', row.querySelector('input').value);
+    history.replaceState(null, '', url);
+  }
   status.textContent = 'Confirm requests: ' + selected.map(row => row.querySelector('input').value).join(', ');
 });
 render();

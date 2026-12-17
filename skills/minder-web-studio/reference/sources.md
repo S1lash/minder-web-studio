@@ -5,11 +5,56 @@ can settle an open question about the design or implementation. The kind of clai
 the evidence: a standard for a requirement, project code and behavior for compatibility, and
 observation of the task for a usability outcome.
 
-Web Studio incorporates selected methods directly. [Art Direction](design-decisions.md#art-direction)
-uses Taste Skill's subject and voice exercises when expression is open. [Polish Pass](../procedures/polish-pass.md)
-uses Impeccable's task-first review. [Visual Explanations](visual-explanations.md) routes a
-clear diagram question to a suitable representation and to Archify when its capabilities help.
-Each source enters the step where it can change the result.
+## Work with a specialist
+
+Start with the uncertain decision or concrete deliverable. Look for an original maintained
+workflow in the project's tools, registered skills and authorized local checkouts. Prefer it
+over rebuilding the same capability. If a candidate is missing or unsuitable, inspect the
+publisher's current source and credible alternatives before proposing a new implementation.
+Search with public terms only. A named skill may target a different medium or require a
+different release, supporting scripts, writes or network access. Resolve its actual scope.
+
+Give the selected specialist the question, minimum authorized inputs, fixed decisions and
+freedom, expected output and the check its consumer will perform. Invoke the registered
+skill or open its actual entry, follow relevant resources and run its native tools. A text
+workflow can change the composition or recommendation. Inspect what it produced in the
+assembled page or flow. Retain the source version or revision, the result used or declined
+and why in the existing [plan or session](pipeline.md#scope-and-design-plan). A reference
+read, bundled adaptation or renderer run alone cannot establish execution of a skill.
+
+If a required step exceeds permissions or is unavailable, stop that step, explain the gap
+and continue permitted work. Identify any substitute as such. For an explicitly requested
+specialist, keep its result open until its own conditions are met. Do not vendor instructions,
+run automatic updates, or expand the brief to fit a downstream workflow.
+
+## Match the job
+
+These are starting points for discovery. Check the selected version at use. Preserve the
+project's contract when recommendations conflict. Keep local craft references for decisions
+the studio owns, including quick checks and offline work. [Attribution](../../../ATTRIBUTION.md)
+records the origin of those references.
+
+- **Open direction.** Compare [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)
+  or [Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md)
+  when a distinctive website direction is needed. Choose by subject, assets and available
+  tools. A fixed-brand typo repair needs neither. Check photography rights and bundled hooks.
+- **Failure in a flow.** Use the project's interaction tests on the affected route. For an
+  explicit UX budget, consider [Flow Test](https://github.com/Trystan-SA/product-engineer-skills/blob/main/skills/flow-test/SKILL.md).
+  For a platform question, [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md)
+  offers targeted retrieval. Confirm the result in supported browsers.
+- **Motion.** For diagnosis or naming, use [Motion Review](../../motion-review/SKILL.md).
+  For an interrupted animation that needs repair, consider [Interrupt UI](https://github.com/emilkowalski/skills/blob/main/skills/interrupt-ui/SKILL.md).
+  Retest the original gesture, reversal and reduced-motion path. An audit alone cannot authorize fixes.
+- **Review.** Full [Impeccable critique](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/reference/critique.md)
+  needs the [original entry](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md)
+  and its assessment, engine and storage requirements. Check those before choosing it.
+  The [local polish pass](../procedures/polish-pass.md) covers Web Studio's own review.
+  For an existing Product Design build with paired visual targets, use that workflow's
+  [Design QA](https://github.com/openai/plugins/blob/main/plugins/product-design/skills/design-qa/SKILL.md)
+  within its scope. A visual match cannot prove a flow works.
+- **Diagrams and delivery.** Use [Visual Explanations](visual-explanations.md) to decide
+  when Archify adds value and [Publish delivery](publish-delivery.md) for an authorized
+  transfer. Check the artifact with its embeds and fallbacks before selecting the payload.
 
 ## Find candidates for an open decision
 
@@ -20,15 +65,12 @@ after a failed submit. Translate or rephrase it as a few concrete English terms 
 Use the relevant domain, such as `ux` for recovery or `chart` for how to read data. General
 descriptions and private project details add little to this kind of retrieval.
 
-If Python 3 and a local reference checkout are available, the upstream search runs with the
-standard library. Set the path to the actual checkout. On the personal installation the
-conventional location is `~/.local/share/ui-ux-pro-max-reference`.
-
-```sh
-promax_checkout="$HOME/.local/share/ui-ux-pro-max-reference"
-python3 -I -B "$promax_checkout/src/ui-ux-pro-max/scripts/search.py" \
-  'error summary validation' --domain ux --max-results 3 --json
-```
+Use the actual installed entry or the full checkout's [search workflow][promax] and
+native search script. Check a configured location first. An optional checkout convention
+is `~/.local/share/ui-ux-pro-max-reference` with the entry at
+`.claude/skills/ui-ux-pro-max/SKILL.md`. Verify it exists. Pass public search terms and
+leave persistence off for a lookup.
+If results miss the question, follow the provider's retry limit and report a miss honestly.
 
 Read what job each candidate serves, what rules it out, and how its fallback works. Search
 order reflects term matches. For example, a radar chart can rank above a line chart on a
@@ -36,7 +78,6 @@ time-series query. Its axes represent attributes, so rank cannot decide which ch
 Check consequential claims against the project or primary source. The upstream
 [provenance index][provenance] can help locate the supporting material.
 
-If the results miss the question, refine the terms when doing so could change the choice.
 The [UX rows][ux-rows] and [chart rows][chart-rows] are also readable directly. When the lookup
 adds little or is unavailable, continue with the project and another source that can answer.
 For an open visual brief, a palette or composition can serve as a candidate. Apply the

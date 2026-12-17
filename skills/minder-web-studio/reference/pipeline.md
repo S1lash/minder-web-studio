@@ -87,9 +87,26 @@ For repeatable behavior checks, set up a known starting state and assert the use
 result. If an existing regression check is repaired, preserve its original outcome assertion.
 Use a known-broken control when adding a meaningful reusable check.
 
-When a scenario fails, diagnose whether the implementation or the choice caused it. Fix and
-repeat the affected behavioral check, or reopen the decision if its assumptions failed. Stop
-when the requested outcome and relevant safeguards are demonstrated. Record anything pending.
+When a scenario fails, find the earliest wrong decision, source or integration. Return the
+defect to its owner. Trace affected consumers of a shared component, token, route or asset.
+Preserve the approved version, repair in source and replay the failure and neighboring uses
+in the assembled result. For a shared link or promised continuation, reopen the exact artifact
+or URL in the intended recipient's context. Check what must survive and what must stay private.
+A successful Back action in the author's tab can depend on local state.
+
+## Independent walkthrough
+
+For a consequential direction or interaction, ask an independent reviewer early to challenge
+the riskiest assumption. On the candidate, give a fresh reader or operator the actual artifact,
+task and constraints. Withhold the expected route and author's explanation. Ask what they
+understood, where they acted, what happened and how they recovered. Use separate specialists
+only where their questions differ. If delegation is unavailable or outside scope, make a
+separate review pass and disclose that it was a self-check.
+
+Replay significant findings directly. Resolve disagreements against the brief and observed
+behavior. An agent's walkthrough is expert evidence, distinct from human usability testing.
+Return the requested artifact or decision first, with material limits. Distinguish technical
+verification, user acceptance and permission to release.
 
 ## Persistence
 
@@ -101,6 +118,9 @@ expects a directory.
 
 Use `resume <project-directory>` when continuing a project with an approved sidecar. Treat
 missing, changed or unresolved token evidence as a prompt to inspect live sources.
+At a pause in substantial work, leave the selected version, relevant evidence, outstanding
+owner decision and next permitted action discoverable in the existing project record or session.
+On return reconcile these against the actual files and reopen only affected decisions.
 
 Write approved project state under the existing `.minder-web-studio/` policy. Avoid creating sidecars for
 a narrow edit or a read-only review. The optional personal index and design memory belong to the

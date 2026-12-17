@@ -3,6 +3,10 @@
 A frontend authoring and design skill for Claude Code and Codex. It creates lightweight
 reviews, recaps and explainers, and helps design and verify larger websites and interfaces.
 It grounds the design in the task, compares material alternatives, and verifies the result.
+The [studio](skills/minder-web-studio/SKILL.md) selects [specialists](skills/minder-web-studio/reference/sources.md#match-the-job)
+for decisions that benefit from their original workflows. They remain separately installed.
+For consequential changes, the studio seeks an independent walkthrough and checks findings
+against the running interface. A new session can resume from the project's selected work.
 
 A small edit leaves a small diff. A consequential change carries a user scenario, design
 decision, and observable check. Creative work can use an expressive visual language and

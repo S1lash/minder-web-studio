@@ -29,6 +29,12 @@ include the relevant error, reversal, or return path. Use [Design Decisions](des
   choice reaction under controlled conditions. Usable option count depends on the task, expertise,
   and how readily options can be distinguished. Compare wrong turns and comparison effort before
   removing options or splitting a screen. [Hick](https://journals.sagepub.com/doi/10.1080/17470215208416600) · [Hyman](https://pubmed.ncbi.nlm.nih.gov/13052851/) · [Choice-overload meta-analysis](https://chernev.com/wp-content/uploads/2017/02/ChoiceOverload_JCP_2015.pdf)
+- **People see the control and still miss it or hit the adjacent one.** Compare the effective
+  hit area, distance and separation in the usual pointer or touch path. Fitts studied the
+  speed and accuracy of aimed movement. Enlarge a hit area or move a frequent action when
+  that resolves the observed difficulty without making error-prone neighbors easier to hit.
+  Exercise representative touch or pointer input and the separate keyboard path.
+  [Fitts](https://doi.org/10.1037/h0055392) · [Pointer targets and reflow](contracts/accessibility.md#pointer-targets-and-reflow)
 - **The interface makes people remember context.** Keep the selection, prerequisites, prior
   answers, and comparison criteria visible when they matter. Group information by meaning and
   reduce repeated entry. Miller and Cowan studied short-term memory under different conditions.

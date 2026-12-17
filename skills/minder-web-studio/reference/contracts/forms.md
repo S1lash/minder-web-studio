@@ -28,6 +28,11 @@ while people type. Verify server-dependent rules on submit and clear those error
 server confirms the correction or the message no longer describes the edited value. Follow
 the project's validation and announcement conventions.
 
+Accept representation differences that the field's domain defines as equivalent, such as
+grouping spaces in an input that explicitly permits them. Preserve what the person entered
+when a value is ambiguous and explain how to correct it. Check the server's validation
+contract and show consequential normalized values before commitment when the flow requires review.
+
 Associate a message with the affected field and explain the problem and next step. When a
 failed submit leaves errors scattered or offscreen, a focusable summary with links can help
 people find them. Move focus to the summary after the failed submit, match its messages to the

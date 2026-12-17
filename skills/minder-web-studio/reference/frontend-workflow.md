@@ -44,6 +44,7 @@ affects the agreed outcome or scope.
 | Use an export, mockup or supplied design as a baseline | [Handoff](../procedures/handoff.md) |
 | Compare options or mix ideas | [Variations](../procedures/generate-variations.md) |
 | Interactive controls for reviewing visual choices | [Tweakable reviews](../procedures/make-tweakable.md) |
+| Select, extend or verify a shared primitive or component set | [Component Rules](modes/component.md) |
 | Landing, app UI, component or presentation | [Landing](modes/landing.md), [App UI](modes/app-ui.md), [Component](modes/component.md), [Presentation](modes/presentation.md) |
 | Affected implementation contract | [Accessibility](contracts/accessibility.md), [Forms](contracts/forms.md), [Dark mode](contracts/dark-mode.md), [Performance](contracts/performance.md), [CSS](contracts/css-architecture.md), [Security](contracts/security.md) |
 | Motion is added, changed or being reviewed | [Motion](motion.md) |

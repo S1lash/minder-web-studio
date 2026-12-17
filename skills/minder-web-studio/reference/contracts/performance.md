@@ -15,7 +15,10 @@ reading, input or feedback to an observed cause before changing preload, renderi
   source for displayed size. Defer offscreen assets when useful.
 - For delayed input, inspect the work on the critical path. Give the user immediate feedback,
   reduce unnecessary work and keep layout reads and writes from repeatedly invalidating each
-  other. Chunk or offload expensive work if measurement and the platform support it.
+  other. Measure the first visible response and when the result becomes usable separately.
+  [INP](https://web.dev/articles/inp) helps investigate interaction latency. For a long operation, check that
+  feedback reflects actual progress or a waiting state. Chunk or offload expensive work if
+  measurement and the platform support it.
 - Use containment when it helps the affected page and preserves layout, focus and access to
   content. Establish the effect in a trace or representative interaction test.
 

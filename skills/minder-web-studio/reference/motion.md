@@ -15,6 +15,9 @@ and remove it when it adds latency or distraction without doing that job.
 
 Occasional navigation or a first presentation can justify more expressive timing. Check the
 real repeated interaction before adding frequent hover, filtering or selection transitions.
+For a prolonged or repeating effect, start by comparing the still treatment. A useful single
+pass or on-demand demonstration may serve the same purpose with less distraction. Retain a
+loop when it does work each time it can be seen and its controls preserve the reader's task.
 
 ## 2. The purpose test
 
@@ -22,6 +25,11 @@ Name the job the motion serves. Useful jobs include showing spatial continuity, 
 change, confirming an action, or expressing something distinctive in an open visual brief.
 Content, status and actions must remain available without the effect. A motion choice succeeds
 when it clarifies or supports that job in the context where people see it.
+
+For an expressive scene, an anticipatory cue can explain where the next change will happen.
+An overshoot, deformation or curved path earns its place when it conveys a character or material
+response the audience should perceive. For direct manipulation, prioritize the person's current
+input and permit retargeting. Compare the effect with the same complete state shown immediately.
 
 ## 3. Easing
 
@@ -78,7 +86,9 @@ examples:
 | Dropdown | 150–250ms |
 | Modal / drawer | 200–500ms |
 
-Treat these durations as starting points. Favor a fast, perceptible reaction to input. Judge
+Treat these durations as starting points for a specific effect. In a proposal choose and report
+exact timing when the project has a relevant token, a brief requires it, or a comparison has
+made the choice meaningful. Favor a fast, perceptible reaction to input. Judge
 when the result becomes available separately from the time it takes an effect to settle.
 Compare quicker exit timing when an old surface is delaying the next action. For a staged
 reveal, check that later elements remain visible and usable at the right moment.
@@ -171,6 +181,10 @@ offers programmatic control for reversal or sequences. For a library, check its 
 version and the actual animated styles. Scope frequent drag values to the elements that need
 them when cross-tree updates are costly.
 
+For continuous effects with measurable work, check the offscreen, hidden-tab and teardown
+paths. Stop unnecessary work and resume only when the effect is relevant and allowed to run.
+An explicit pause should survive backgrounding or scrolling when the user returns.
+
 ## 11. Accessibility
 
 Preserve content, action, focus and feedback with `prefers-reduced-motion: reduce`. A static
@@ -179,11 +193,19 @@ drag-only motion, provide an alternative control that completes the same task. K
 hover information available with keyboard and touch. Guard pointer-specific effects when
 hybrid devices would otherwise preserve a hover state after tapping.
 
+Apply the [motion accessibility contract](contracts/accessibility.md#motion) to content that
+moves or updates while people use the page. Check that the paused and reduced-motion routes
+both preserve access. For a staged entrance, test initial visibility and focus when the effect
+is skipped or interrupted.
+
 ## 12. Stagger and cohesion
 
 A stagger can help show sequence or rhythm. Keep it short at the point of use, especially
 where later items are actionable. Keep the sequence interruptible as appropriate and preserve
 access while it settles. Prefer the simpler simultaneous result when the order adds little.
+Give the main state change visual priority. Supporting motion can share its timing when it
+provides context. Compare the same data and actions in both variants. Where a chart transition
+would help track an object, check that the object remains identifiable mid-transition.
 
 ## 13. Asymmetric timing
 
@@ -196,6 +218,7 @@ alternative. Check the immediate response after release or completion.
 Exercise the trigger with the input modes people use. For state transitions, repeat or reverse
 the action before the first effect settles. Check that the visual cue, actual state, available
 actions and focus agree before and after interruption. Inspect the reduced-motion path.
+For ongoing effects, verify that pause or stop is keyboard-operable and persists as intended.
 
 Report the observed consequence, such as delayed access, dropped input, unclear origin,
 discomfort or visual noise. Give the smallest change and the check that distinguishes it.

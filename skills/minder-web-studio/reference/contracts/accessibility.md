@@ -42,6 +42,11 @@ Use the project's accessibility requirements. For web content, consult the appli
 ## Motion
 - Verify that states, focus and actions are usable with reduced motion. The
   [motion reference](../motion.md#11-accessibility) supplies implementation guidance.
+- For WCAG 2.2 A, give users an operable way to pause, stop or hide nonessential movement
+  that starts by itself, runs longer than five seconds and appears alongside other content.
+  For nonessential parallel content that updates automatically, let users pause, stop, hide
+  it or set its update frequency. That case has no five-second exception.
+  [Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 - Apply the applicable [flashing criterion](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
 
 ## Pointer targets and reflow

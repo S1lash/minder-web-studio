@@ -20,3 +20,8 @@ change to approved content or interactions.
 Record the affected decisions and evidence in the existing plan. Use
 [Verification](../reference/pipeline.md#verification) for comparable reference captures and
 separate checks of any affected behavior.
+
+When a decision has been approved for implementation, carry the reviewed artifact revision
+and scope with it. Recheck the relevant decision if the source changes in a way that affects
+approved content, layout or behavior. Make implementation changes in the owning source and
+refresh any derived preview needed for review.

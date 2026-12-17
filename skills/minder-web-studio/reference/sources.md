@@ -56,6 +56,33 @@ records the origin of those references.
   when Archify adds value and [Publish delivery](publish-delivery.md) for an authorized
   transfer. Check the artifact with its embeds and fallbacks before selecting the payload.
 
+## Component sources
+
+Use [Component Rules](modes/component.md#choose-a-component-set) before choosing a source. In a
+React project, [React Aria](https://react-aria.adobe.com/) offers interaction primitives with
+project-owned styling. [shadcn/ui](https://ui.shadcn.com/docs) is an option when the team wants
+to own component source and its updates. [Intent UI](https://github.com/irsyadadl/intentui)
+can illustrate a missing React Aria pattern. [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism)
+can illustrate a matching shadcn registry variant. Before applying a registry entry, inspect
+the files it writes, its CSS and token changes, and its package and registry dependencies.
+[Registry item schema](https://ui.shadcn.com/docs/registry/registry-item-json)
+
+Use [Component Gallery](https://component.gallery/) to compare anatomy. A screenshot or gallery
+example supports a specific design hypothesis. Inspect the original item and terms before using
+its implementation, assets or icons.
+
+## Collaborate on a design
+
+Use the project's existing review surface. A maintained visual direction distilled from several
+references may warrant [Open Design's Reference Design Contract](https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/skills/reference-design-contract/SKILL.md)
+as a separate specialist. Read its actual workflow and resources. Use [Pencil](https://docs.pencil.dev/for-developers/pen-cli)
+for an editable layout proposal when a canvas is useful. An existing [Open Design project](https://github.com/nexu-io/open-design#use-opendesign-from-your-coding-agent)
+can serve the same collaboration need through its original workspace. Inspect the tool's access,
+runtime and data requirements before invoking it. If the deliverable is a coded component, use the
+project's [Storybook interaction tests](https://storybook.js.org/docs/writing-tests/interaction-testing)
+or equivalent and inspect the consuming route. When combining a canvas and a coded example,
+carry the reviewed revisions and the specific decisions through [Handoff](../procedures/handoff.md).
+
 ## Find candidates for an open decision
 
 [UI UX Pro Max][promax] indexes alternatives, usage conditions and fallbacks. Search when a

@@ -82,6 +82,13 @@ Borrow an isolated composition, type treatment, image placement or motion idea w
 within the chosen tokens and states. Prefer a meaningful static composition when an expressive
 element competes for attention or when its fallback would lose information.
 
+For a direction that others will build from, record what the reference actually shows, the
+property worth carrying over, how it changes the destination, and a check that can reject that
+choice. Keep the inference visible. A screenshot can establish spatial hierarchy or color roles.
+Behavior, accessibility, token names and responsive states need their own evidence. Add the
+decision to the project's existing system or design plan. A small page can apply one useful
+observation directly.
+
 For an open brief, imagine substituting a comparable venue, product or person. What detail would
 lose its meaning? Use the answer to connect the visual treatment to a real property of the
 subject. Keep familiar controls where they aid recognition.

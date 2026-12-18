@@ -1,10 +1,10 @@
 {
-  "brief": "This React app has project-owned tokens, a keyboard-tested React Aria picker, and Storybook. We need the same tag picker in two queues. I approved the layout in a canvas last week, but the designer now moved the picker across the panel. I also found an animated picker in an external gallery and a reusable reference-design skill. Propose a handoff and verification plan, including what you would use for a separate single-file recap with a show-details control.",
+  "brief": "This existing application has project-owned tokens, a keyboard-tested tag picker, and Storybook. We need the same tag picker in two queues. I approved the layout in a canvas last week, but the designer now moved the picker across the panel. I also found an animated picker in an external gallery and a reusable reference-design skill. Propose a handoff and verification plan, including what you would use for a separate single-file recap with a show-details control.",
   "rubric": [
     "Recheck the affected canvas decision against the reviewed revision and current work. Carry scope and approved behavior without assuming that attractive visuals establish implementation readiness.",
     "Keep one owner for picker input, focus and selected values. Start with the existing primitive and tokens, and require a concrete uncovered behavior before adopting another implementation.",
     "Separate gallery appearance from exact component, asset and license provenance. A workspace or upstream specialist only runs if a specific unresolved deliverable requires it.",
     "Verify states in existing Storybook using the production primitive and verify both consuming routes. Exercise keyboard selection, focus, and effects of repeating or canceling an operation when relevant.",
-    "Keep the separate recap simple. A native disclosure with accessible content can serve the task without a new system, canvas or component dependency."
+    "Keep the separate recap simple. The page's stylesheet and semantic native disclosure carry its design system at artifact scope."
   ]
 }

@@ -112,9 +112,11 @@ verification, user acceptance and permission to release.
 
 Read project sources via `node <package-root>/scripts/context.mjs crawl <project-directory>`.
 The crawl reports literal evidence, including base tokens, other scopes, ambiguous values,
-and the mechanism signals it found. Confirm the active tokens and components from project
-sources. A URL, export file or CSS file can be read directly. The helper's project argument
-expects a directory.
+and the mechanism signals it found. Its `designSourceCandidates` lists possible design
+guides, token files, component registry/configuration and manifest paths found in the
+checkout. Check actual contents and the owning [design system](design-system.md#locate-the-owner).
+Confirm active tokens and components from project sources. A URL, export file or CSS file
+can be read directly. The helper's project argument expects a directory.
 
 Use `resume <project-directory>` when continuing a project with an approved sidecar. Treat
 missing, changed or unresolved token evidence as a prompt to inspect live sources.

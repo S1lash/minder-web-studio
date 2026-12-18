@@ -55,6 +55,10 @@ when there is different evidence, a new constraint or a concrete failure.
 
 ## Give additions a stable home
 
+Use public evidence or synthetic examples to generalize a decision into the shared package.
+Keep a private project's identity, assets, component choices and user preferences scoped to
+that project or their authorized personal context. Assess competing systems on independent tasks.
+
 Keep task-time instructions and development work separate. The runtime entry chooses a
 workflow. Place decisions with the smallest existing craft reference or procedure that uses
 them. Put a provider's trigger, inputs, deliverable, failure path and verification next to

@@ -5,8 +5,9 @@ design or business behavior it relies on. A copy edit may need only the literal 
 a diff. Use [Task UX](../reference/task-ux.md) for navigation, choice, hierarchy, action or
 recovery changes.
 
-When the change depends on the design system or theming, run the
-[project crawl](../reference/pipeline.md#persistence), then inspect the relevant source files.
+When the change depends on the design system or theming, use the
+[project crawl](../reference/pipeline.md#persistence) where useful, then locate the
+[design system](../reference/design-system.md#locate-the-owner) and inspect the relevant source files.
 Keep approved components, typography, tokens, responsive behavior and keyboard paths where
 they serve the task. Prefer local program or component changes that solve the problem.
 Opening a new visual direction needs explicit scope or clear evidence it is the relevant problem.

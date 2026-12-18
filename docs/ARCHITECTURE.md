@@ -24,6 +24,10 @@ for diagrams. Both use the tool's existing public interface.
 - **Mode and craft references.** Provide applicable tools and trade-offs. Product contracts and
   approved project decisions constrain the design. Presets and static taste signals inform
   review where the user delegates a choice.
+- **Design systems.** [The project design-system method](../skills/minder-web-studio/reference/design-system.md)
+  connects intent, executable tokens, component semantics and consuming routes.
+  [Component sources](../skills/minder-web-studio/reference/component-sources.md) provides optional
+  discovery across ecosystems. Each project owns its own system and foundation.
 - **Static helpers.** The frontend lint checks bounded literal findings and declared contrast
   pairs. The context helper reports sources, theme scopes, collisions and unresolved tokens.
   A browser or project interaction test verifies effects resulting from user actions.

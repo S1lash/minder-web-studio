@@ -20,6 +20,10 @@ it helps the reader find something. Match the established visual identity where 
 A static HTML file usually suffices. Use the optional [reading page starter](../assets/reading-page.html)
 when its structure fits. Tailor the page to the material.
 
+Give the page a coherent local design system through its stylesheet and semantic elements.
+When it belongs to a maintained product or recurring set of artifacts, use the appropriate
+existing [design system](../reference/design-system.md#locate-the-owner).
+
 If a picture explains order, relationships, quantity, alternatives or recovery faster, put
 it beside the question it answers. For a scenario map, state diagram, or interactive view,
 use [Visual Explanations](../reference/visual-explanations.md). Keep the gist and essential

@@ -17,13 +17,16 @@ responsive layout. Check the exact item, its dependencies and assets for redistr
 and compatibility. An attractive example may inform composition while the project's primitive
 continues to own behavior. Keep one owner for interactive state, even when a separate visual
 layer adds motion. Record the chosen owner, the relevant state coverage and any adoption cost
-in the existing plan. See [component sources](../sources.md#component-sources).
+in the existing plan. Retrieve the selected system's usage guidance and actual API using its
+native workflow when available. [Component and Design System Sources](../component-sources.md)
+offers compatible candidates across stacks.
 
 ## Build and verify
 
 Prefer APIs that express domain-free behavior and variants. Keep application policy and data
 ownership with their callers. Use composition when it simplifies real combinations. Expose
-documented states, slots or variants when consumers need them.
+documented states, slots or variants when consumers need them. Keep the component's intent,
+alternatives and usage evidence reachable as part of the [design system](../design-system.md#make-the-system-understandable).
 
 Use an existing component catalog or Storybook to exercise the supported variants on production
 components. For a new recurring pattern, add a representative state to the project's existing

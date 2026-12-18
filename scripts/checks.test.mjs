@@ -81,6 +81,38 @@ test('crawl keeps base, conditional, and unrecognized theme evidence distinct', 
   assert.equal(run('context.mjs', 'crawl', css).status, 2);
 });
 
+test('crawl surfaces design system source candidates across ecosystems without claiming token evidence', (t) => {
+  const file = fixture(t);
+  const root = join(file('DESIGN.md', '# Local design guide'), '..');
+  mkdirSync(join(root, '.storybook'));
+  mkdirSync(join(root, 'manifests'));
+  mkdirSync(join(root, 'design-system'));
+  mkdirSync(join(root, 'node_modules'));
+  file('.storybook/main.ts', '');
+  file('manifests/components.json', '{}');
+  file('custom-elements.json', '{}');
+  file('registry.json', '{}');
+  file('components.json', '{}');
+  file('theme.tokens.json', '{}');
+  file('design-system/README.md', '# Usage');
+  file('node_modules/DESIGN.md', '# Dependency');
+  file('notes.md', 'An unrelated note.');
+  const result = run('context.mjs', 'crawl', root);
+  assert.equal(result.status, 0);
+  const data = JSON.parse(result.stdout);
+  assert.equal(data.confidence, 'none');
+  assert.deepEqual(data.designSourceCandidates.map(({ kind, file }) => [kind, file]).sort(), [
+    ['component-config', 'components.json'],
+    ['custom-elements-manifest', 'custom-elements.json'],
+    ['design-guide', 'DESIGN.md'],
+    ['design-guide', 'design-system/README.md'],
+    ['registry', 'registry.json'],
+    ['storybook-config', '.storybook/main.ts'],
+    ['storybook-manifest', 'manifests/components.json'],
+    ['tokens', 'theme.tokens.json'],
+  ].sort());
+});
+
 test('resume surfaces changed and removed tokens and ignores nested symlinks', (t) => {
   const file = fixture(t);
   const base = join(file('theme.css', ':root { --font-ui: Georgia; }'), '..');

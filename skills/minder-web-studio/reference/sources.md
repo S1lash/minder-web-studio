@@ -58,18 +58,9 @@ records the origin of those references.
 
 ## Component sources
 
-Use [Component Rules](modes/component.md#choose-a-component-set) before choosing a source. In a
-React project, [React Aria](https://react-aria.adobe.com/) offers interaction primitives with
-project-owned styling. [shadcn/ui](https://ui.shadcn.com/docs) is an option when the team wants
-to own component source and its updates. [Intent UI](https://github.com/irsyadadl/intentui)
-can illustrate a missing React Aria pattern. [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism)
-can illustrate a matching shadcn registry variant. Before applying a registry entry, inspect
-the files it writes, its CSS and token changes, and its package and registry dependencies.
-[Registry item schema](https://ui.shadcn.com/docs/registry/registry-item-json)
-
-Use [Component Gallery](https://component.gallery/) to compare anatomy. A screenshot or gallery
-example supports a specific design hypothesis. Inspect the original item and terms before using
-its implementation, assets or icons.
+For a component or system selection, use [Component Rules](modes/component.md#choose-a-component-set)
+and [Component and Design System Sources](component-sources.md). For the project-owned system,
+resolve the authoritative [design system](design-system.md) and supported means to access it.
 
 ## Collaborate on a design
 

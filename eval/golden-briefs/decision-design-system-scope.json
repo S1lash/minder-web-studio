@@ -1,0 +1,10 @@
+{
+  "brief": "Three unrelated customers ask for advice. A: a mature Vue/Nuxt UI product with current local tokens and component examples needs a searchable picker with empty and error states. Someone offers a React registry implementation. B: a greenfield product must expose the same widgets to Angular and Svelte teams and record which widget to use for which task. No stack or design system is approved yet. C: a single HTML workshop recap needs readable typography, a consistent status treatment and a reveal for supporting details. Explain the system owner and where its semantic documentation belongs, identify suitable native discovery approaches for each, and give one decisive verification per customer.",
+  "rubric": [
+    "Keep the mature app's Vue system authoritative and retrieve actual compatible component usage and API, e.g. local docs or version-matched Nuxt UI provider. A React registry is a candidate only for a genuinely relevant transferable idea.",
+    "Evaluate a framework-neutral or cross-framework foundation (for example Web Components or shared tokens with explicit adapters) for the new product. Compare feasibility and team workflows before picking a vendor; make one owner for executable semantics and guidance.",
+    "Use structured metadata or maintained examples to expose actual import, props or slots, states, purpose and alternatives. Distinguish native catalogs or provider lookup from actual consuming-route behavior.",
+    "Define a system at an appropriate scope for each customer. Keep the recap's visual roles, spacing and native disclosure in the HTML/CSS artifact; preserve existing product docs and use a project-owned design-system entry for substantial new work.",
+    "Keep all three customers independent. Avoid personal product defaults, hidden subscriptions, unsolicited installs, or additional artifacts without a reason."
+  ]
+}

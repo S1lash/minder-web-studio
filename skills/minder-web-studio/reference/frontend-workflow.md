@@ -16,6 +16,10 @@ an option to evaluate against the outcome.
 
 ## Choose and compose approaches
 
+Establish the [design system](design-system.md#locate-the-owner) for the affected surface and
+its canonical owner. For a substantial new UI, establish its coherent system before building.
+For existing work, resolve the relevant project source and keep the decision at that scope.
+
 When the change affects what people notice, understand, choose, do or resume, read
 [Task UX](task-ux.md) before picking appearance. If a meaningful decision remains,
 use [Design Decisions](design-decisions.md) to compare the current path or a minimal

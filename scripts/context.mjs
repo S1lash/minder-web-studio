@@ -124,6 +124,24 @@ function themeEvidence(css, js, files) {
   return { mechanism: evidence[0]?.mechanism ?? 'unknown', evidence };
 }
 
+const designSourcePatterns = [
+  ['design-guide', /(?:^|\/)(?:design\.md|design-system\.md|design-systems?\/readme\.md)$/i],
+  ['storybook-config', /(?:^|\/)\.storybook\/main\.[cm]?[jt]s$/i],
+  ['storybook-manifest', /(?:^|\/)manifests\/components\.json$/i],
+  ['custom-elements-manifest', /(?:^|\/)custom-elements(?:-manifest)?\.json$/i],
+  ['component-config', /(?:^|\/)components\.json$/i],
+  ['registry', /(?:^|\/)registry\.json$/i],
+  ['tokens', /(?:^|\/)(?:tokens\.json|[^/]+\.tokens\.json|tokens\/(?:[^/]+\/)*[^/]+\.json)$/i],
+];
+
+function designSourceCandidates(directory, files) {
+  return files.flatMap((file) => {
+    const relative = path.relative(directory, file).split(path.sep).join('/');
+    const match = designSourcePatterns.find(([, pattern]) => pattern.test(relative));
+    return match ? [{ kind: match[0], file: relative }] : [];
+  });
+}
+
 function crawl(directory) {
   const files = [...projectFiles(directory)];
   const read = (extensions) => files.filter((file) => extensions.has(path.extname(file).toLowerCase()))
@@ -141,6 +159,7 @@ function crawl(directory) {
   const confidence = conflicts.length || (!declarations.length && (sources.length || inferredColors.length)) ? 'low'
     : declarations.length ? 'observed' : 'none';
   return { tokens, declarations, conflicts, theming, sources, confidence,
+    designSourceCandidates: designSourceCandidates(directory, files),
     ...(confidence === 'none' || confidence === 'low' ? { fallback: 'Verify the relevant live token or component source before choosing styling.' } : {}),
     ...(!declarations.length && inferredColors.length ? { inferredColors } : {}) };
 }

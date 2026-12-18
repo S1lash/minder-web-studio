@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
+import { checkDelivery } from './delivery.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.MINDER_WEB_STUDIO_PLAYWRIGHT || 'playwright');
 const server = createServer(async (request, response) => {
   try {
     const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
-    if (!['/queue.html', '/detail.html', '/search.html'].includes(pathname)) {
+    if (!['/queue.html', '/detail.html', '/search.html', '/delivery.html'].includes(pathname)) {
       response.writeHead(404).end();
       return;
     }
@@ -138,7 +139,8 @@ try {
       stale.keptSelection || stale.renderedItems.join() !== 'Previous item' || stale.ignoredStaleError) {
     throw new Error('Current and stale search results did not separate as expected');
   }
-  console.log(JSON.stringify([...tests, ...searchTests], undefined, 2));
+  const deliveryTests = await checkDelivery(browser, new URL('/delivery.html', queue));
+  console.log(JSON.stringify([...tests, ...searchTests, ...deliveryTests], undefined, 2));
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));

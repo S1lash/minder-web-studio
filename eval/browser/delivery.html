@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery preferences</title>
+<style>
+body{font:1rem/1.5 system-ui;margin:1.5rem;color:#172532;background:#fff}
+main{max-width:26rem;margin:auto}
+label,button{display:block;margin-block:.75rem}
+input,button{font:inherit;padding:.4rem}
+input[type=email]{display:block;width:100%;box-sizing:border-box}
+[role=status]{min-height:3rem}
+.unreserved{min-height:0}
+.unreserved:not(:empty){padding-block:.75rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Delivery</h1>
+  <form>
+    <fieldset>
+      <legend>Method</legend>
+      <label><input type="radio" name="method" value="home" required> Home delivery</label>
+      <label><input type="radio" name="method" value="store"> Store pickup</label>
+    </fieldset>
+    <label>Receipt email <input type="email" name="email" autocomplete="email" required></label>
+    <div role="status"></div>
+    <button>Review</button>
+  </form>
+  <dl hidden>
+    <dt>Method</dt><dd id="method"></dd>
+    <dt>Receipt email</dt><dd id="email"></dd>
+  </dl>
+</main>
+<script>
+const form = document.querySelector('form');
+const estimate = document.querySelector('[role=status]');
+const variant = new URLSearchParams(location.search).get('variant');
+if (variant === 'swapped') {
+  const [home, store] = form.elements.method;
+  [home.value, store.value] = [store.value, home.value];
+}
+if (variant === 'unnamed') form.elements.email.removeAttribute('name');
+if (variant === 'shifted') estimate.classList.add('unreserved');
+window.deliverEstimate = message => { estimate.textContent = message; };
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  for (const field of document.querySelectorAll('dd')) {
+    field.textContent = values.getAll(field.id).join(', ');
+  }
+  document.querySelector('h1').textContent = 'Review delivery';
+  form.hidden = true;
+  document.querySelector('dl').hidden = false;
+});
+</script>
+</body>
+</html>

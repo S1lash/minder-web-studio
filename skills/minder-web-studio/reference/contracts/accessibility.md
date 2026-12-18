@@ -36,6 +36,8 @@ Use the project's accessibility requirements. For web content, consult the appli
 ## Color & Contrast
 - At AA, check 4.5:1 for normal text, 3:1 for large text (≥18pt or ≥14pt bold), and
   3:1 for relevant visual information identifying controls, states and essential graphics.
+- When the backdrop changes during scrolling or motion, [inspect rendered contrast](../color.md#verify-contrast-and-states)
+  where the foreground and background come closest in luminance, including between stops.
 - Never color as the sole state indicator (error = red + icon + text, not just red).
 - Check preferred increased contrast where supported. Test forced-colors behavior separately,
   including borders and focus cues independent of shadows.

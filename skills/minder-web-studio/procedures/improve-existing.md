@@ -14,5 +14,12 @@ Opening a new visual direction needs explicit scope or clear evidence it is the 
 
 State what changes, what remains an invariant and how to check the result. For a bug fix, use
 the prior path or failure as the baseline. Check the changed surface and affected behaviors.
+
+Before replacing interactive markup, trace affected actions to their destinations and
+inputs to their submitted names and values. Reuse a project test that proves the mapping,
+or replay the same choices with synthetic data and compare what the receiving route or
+handler gets. Two labels can trade destinations while every link still exists. Keep
+external effects behind a test boundary.
+
 If a theme changes, probe matching states and contrast in each relevant theme. The
 [pipeline](../reference/pipeline.md) owns verification and storage decisions.

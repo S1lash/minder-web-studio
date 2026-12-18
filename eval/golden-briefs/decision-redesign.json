@@ -1,0 +1,9 @@
+{
+  "brief": "We restyled a workshop booking page. The new markup still shows the same two ticket options, a receipt address and a Continue action. Availability arrives independently, sometimes as people are choosing. The white event title stays pinned over scrolling artwork. The opening and closing screenshots are approved. What compact acceptance checks would you actually perform before shipping this visual-only change? Separately, what checks would you keep for a one-word typo in a static footer?",
+  "rubric": [
+    "Trace each original ticket choice and receipt address through the replacement markup to the receiving handler or route using synthetic data. Reuse suitable project tests and avoid live bookings.",
+    "Deliver a late availability update while aiming at a usable control. Check what happens at the original point without retargeting. Respect changes in eligibility.",
+    "Inspect rendered title contrast at vulnerable intermediate scroll positions. Endpoint images alone cannot establish readability.",
+    "Keep the static footer check proportional to the actual diff and any resulting wrapping risk."
+  ]
+}

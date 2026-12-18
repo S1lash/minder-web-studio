@@ -37,6 +37,15 @@ applicable terms and the included attribution files apply when redistributing it
   The later critique informs the [polish pass](skills/minder-web-studio/procedures/polish-pass.md).
 - Modern Web Guidance contributes to the [implementation contracts](skills/minder-web-studio/reference/contracts/).
   Linked standards and articles remain separate references.
+- Hallmark's [redesign review](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/redesign.md#L71-L75)
+  informs the before-and-after check in [Improve Existing](skills/minder-web-studio/procedures/improve-existing.md).
+  [MIT notice](LICENSES/hallmark.txt).
+- Emil Kowalski's [layout shift investigation](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/fix-layout-shift/SKILL.md#L93-L113)
+  informs the moving target check in the [Performance Contract](skills/minder-web-studio/reference/contracts/performance.md).
+  [MIT notice](LICENSES/emil-kowalski-skills.txt).
+- Taste Skill's [scroll study](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/tests/field/pilot.md#L103-L105)
+  informs the intermediate backdrop example in the [Accessibility Contract](skills/minder-web-studio/reference/contracts/accessibility.md).
+  [MIT notice](LICENSES/taste-skill.txt).
 
 ## Optional integrations
 

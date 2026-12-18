@@ -13,6 +13,11 @@ reading, input or feedback to an observed cause before changing preload, renderi
 - For an identified LCP image, make it discoverable early and avoid lazy-loading it. Raise fetch
   priority selectively. Reserve image space with dimensions or CSS, and serve an appropriate
   source for displayed size. Defer offscreen assets when useful.
+- When late content can move an available action, aim at it before the update. In a safe
+  test, deliver the update, press at the original point and check which action ran. A test
+  that locates the button again can silently follow it. If the target moved, trace what
+  displaced it and retest under the same conditions. Expected expansion can be appropriate
+  when it keeps the next action predictable.
 - For delayed input, inspect the work on the critical path. Give the user immediate feedback,
   reduce unnecessary work and keep layout reads and writes from repeatedly invalidating each
   other. Measure the first visible response and when the result becomes usable separately.

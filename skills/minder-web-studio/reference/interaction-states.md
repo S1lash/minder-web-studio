@@ -27,7 +27,8 @@ when the action can be rejected or delivered more than once.
 
 - **Waiting for a first result.** Reserve useful space if the shape is predictable. Use a skeleton
   when it helps orient the user, or simple progress feedback when there is little structure to
-  preview. Keep a nearby action's pending status near the action.
+  preview. Keep a nearby action's pending status near the action. If new content can move
+  a control during use, [test the target during the update](contracts/performance.md#loading-and-responsiveness).
 - **Refreshing.** Keep a usable previous result when it is safe to use. Mark stale data when its
   age affects decisions and explain which actions are temporarily unavailable.
 - **Empty.** Identify what made it empty. A first-use view may offer creation, a filtered zero

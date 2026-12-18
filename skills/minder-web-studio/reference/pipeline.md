@@ -68,10 +68,12 @@ Match the check to the claim and record which surface it reached.
    the role. Bare pairs retain text semantics. Exit 1 indicates a blocking finding. Exit 2
    indicates an input error or an incomplete requested check. Warnings are review signals.
    Static checks see literal source, not CSS cascade, real accessible names or a working flow.
-2. **Rendered behavior.** When an action or state changes, use the available browser tools
-   or a project interaction test that goes through the affected route. Use real entry paths and
-   representative state. Assert the outcome in the next screen or state, including the relevant
-   failure or return path. Check the keyboard path and affected viewport where they matter.
+2. **Rendered behavior.** For replaced controls, [check the original action and field mappings](../procedures/improve-existing.md).
+   If an update can displace an action, [test the original target](contracts/performance.md#loading-and-responsiveness).
+   When behavior is at risk, use browser tools or a project interaction test on the affected route.
+   Use real entry paths and representative state. Assert the outcome in the next screen or
+   state, including the relevant failure or return path. Check the keyboard path and affected
+   viewport where they matter.
    A screenshot helps with rendered fidelity. State changes, focus, and action scope require
    separate observations. If absent, record what was inspected and the missing live check.
 3. **Visual quality.** For an appearance change compare the result against the relevant intent.

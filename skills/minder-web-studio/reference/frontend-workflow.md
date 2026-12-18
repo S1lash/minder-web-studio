@@ -2,6 +2,13 @@
 
 Use when designing, building or reviewing substantial website or app UI.
 
+## Scope the reading
+
+Start with the affected task, actual source and decisions still open. Open only the relevant
+sections below. An established component can often resolve a local question directly.
+Expand to source search, comparable alternatives or independent review when the uncertainty,
+consequences or requested deliverable warrant it.
+
 ## Frame the work
 
 Resolve three things separately: the destination, the requested change and the source artifact
@@ -26,7 +33,8 @@ use [Design Decisions](design-decisions.md) to compare the current path or a min
 candidate with an alternative. Choose and combine tactics by the work each one does. Record
 the consequential trade-off and the observation that would make you change course.
 If a source could resolve an open design or implementation question, start with
-[Design and Implementation Sources](sources.md).
+[Design and Implementation Sources](sources.md), or the specific [component sources](component-sources.md)
+when the open question is component selection.
 
 For visual direction work, use [Aesthetic Direction](../procedures/aesthetic-direction.md) and
 the [catalog](../directions/_catalog.md) as vocabulary. Give expressive elements a purpose and a

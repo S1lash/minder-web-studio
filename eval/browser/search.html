@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results</title>
+<style>
+:root{--surface:#fff;--ink:#172532;--line:#758391}
+*{box-sizing:border-box}
+body{font:1rem/1.5 system-ui;margin:1.5rem;background:var(--surface);color:var(--ink)}
+main{max-width:28rem;margin:auto}
+label,input,select{display:block;width:100%}
+input,select,button{font:inherit;padding:.5rem;border:1px solid var(--line)}
+select{min-height:5rem}
+:focus-visible{outline:2px solid #1449a6;outline-offset:3px}
+button{margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Find an item</h1>
+  <label for="search">Search</label>
+  <input id="search" type="search">
+  <label for="results">Results</label>
+  <select id="results" size="2"></select>
+  <p id="status" role="status">Enter a query.</p>
+  <button id="apply" disabled>Apply selection</button>
+  <p id="output" role="status"></p>
+</main>
+<script>
+const search = document.querySelector('#search');
+const results = document.querySelector('#results');
+const status = document.querySelector('#status');
+const apply = document.querySelector('#apply');
+const output = document.querySelector('#output');
+const variant = new URLSearchParams(location.search).get('variant');
+const pending = new Map();
+let current = 0;
+
+// Resolve the synthetic requests deterministically from the browser test.
+window.deliverSearchResult = (query, response) => pending.get(query)(response);
+function request(query) {
+  return new Promise(resolve => pending.set(query, resolve));
+}
+
+search.addEventListener('input', async () => {
+  const query = search.value;
+  const generation = ++current;
+  results.replaceChildren();
+  apply.disabled = true;
+  status.textContent = 'Searching…';
+  const response = await request(query);
+  if (variant !== 'stale' && generation !== current) return;
+  results.replaceChildren();
+  if (response.error) {
+    apply.disabled = true;
+    status.textContent = 'Could not search. Try again.';
+    return;
+  }
+  for (const item of response.items) {
+    const option = document.createElement('option');
+    option.value = item;
+    option.textContent = item;
+    results.append(option);
+  }
+  results.selectedIndex = -1;
+  apply.disabled = true;
+  status.textContent = results.options.length ? 'Choose a result.' : 'No results.';
+});
+results.addEventListener('change', () => { apply.disabled = !results.value; });
+apply.addEventListener('click', () => { output.textContent = 'Selected: ' + results.value; });
+</script>
+</body>
+</html>

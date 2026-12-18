@@ -142,7 +142,31 @@ function designSourceCandidates(directory, files) {
   });
 }
 
-function crawl(directory) {
+const summarySampleSize = 8;
+
+function preview(items) {
+  return { count: items.length, sample: items.slice(0, summarySampleSize) };
+}
+
+function summarizeCrawl(context) {
+  return {
+    view: 'summary',
+    confidence: context.confidence,
+    sources: context.sources,
+    tokenNames: Object.fromEntries(Object.entries(context.tokens)
+      .map(([kind, values]) => [kind, preview(Object.keys(values))])),
+    declarations: {
+      count: context.declarations.length,
+      files: preview([...new Set(context.declarations.map(({ file }) => file))]),
+    },
+    conflicts: preview(context.conflicts.map(({ name }) => name)),
+    theming: { mechanism: context.theming.mechanism, evidence: preview(context.theming.evidence) },
+    designSourceCandidates: preview(context.designSourceCandidates),
+    ...(context.fallback ? { fallback: context.fallback } : {}),
+  };
+}
+
+function crawl(directory, options = {}) {
   const files = [...projectFiles(directory)];
   const read = (extensions) => files.filter((file) => extensions.has(path.extname(file).toLowerCase()))
     .map((file) => ({ file: path.relative(directory, file), text: fs.readFileSync(file, 'utf8') }));
@@ -158,13 +182,14 @@ function crawl(directory) {
     [...text.matchAll(/#[\da-f]{6}\b/gi)].map(([value]) => value)))].slice(0, 8);
   const confidence = conflicts.length || (!declarations.length && (sources.length || inferredColors.length)) ? 'low'
     : declarations.length ? 'observed' : 'none';
-  return { tokens, declarations, conflicts, theming, sources, confidence,
+  const context = { tokens, declarations, conflicts, theming, sources, confidence,
     designSourceCandidates: designSourceCandidates(directory, files),
     ...(confidence === 'none' || confidence === 'low' ? { fallback: 'Verify the relevant live token or component source before choosing styling.' } : {}),
     ...(!declarations.length && inferredColors.length ? { inferredColors } : {}) };
+  return options.summary ? summarizeCrawl(context) : context;
 }
 
-function resume(directory) {
+function resume(directory, options = {}) {
   const sidecar = path.join(directory, '.minder-web-studio');
   if (!fs.existsSync(sidecar) || !fs.lstatSync(sidecar).isDirectory()) return { status: 'no-sidecar' };
   const design = path.join(sidecar, 'design-system.md'), stateFile = path.join(sidecar, 'state.json');
@@ -188,8 +213,13 @@ function resume(directory) {
     }
   }
   const versionMismatch = Boolean(state.skill_version && state.skill_version !== version);
-  return { status: 'resumed', state, drift, versionMismatch, context,
-    action: versionMismatch || drift.length ? 'Verify the live source before using this sidecar.' : 'No drift found in scanned base tokens.' };
+  const action = versionMismatch || drift.length ? 'Verify the live source before using this sidecar.' : 'No drift found in scanned base tokens.';
+  if (options.summary) {
+    return { status: 'resumed', state: { id: state.id, skill_version: state.skill_version },
+      drift: preview(drift.map(({ token, reason }) => ({ token, reason }))),
+      versionMismatch, context: summarizeCrawl(context), action };
+  }
+  return { status: 'resumed', state, drift, versionMismatch, context, action };
 }
 
 function withStoreLock(work) {
@@ -318,6 +348,7 @@ function main() {
   for (let index = 0; index < args.length; index += 1) {
     const item = args[index];
     if (!item.startsWith('--')) positions.push(item);
+    else if (item === '--summary' && ['crawl', 'resume'].includes(command)) values.summary = true;
     else {
       const key = item.slice(2), value = args[++index];
       if (!flags[command]?.has(key) || value === undefined || value.startsWith('--')) throw new Error('Invalid option: ' + item);

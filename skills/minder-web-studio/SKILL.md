@@ -12,6 +12,7 @@ description: >-
 Choose the path from what the reader should understand or do and what the user wants delivered.
 Own the result through verification. On return, identify the selected artifact and inspect the
 live source and user edits before using [saved decisions](reference/pipeline.md#persistence).
+Read the selected route and sections needed for unresolved decisions.
 
 - **A new reading artifact.** Use [Author a Page](procedures/author-a-page.md). A review,
   recap, story, decision, or scenario walkthrough can be a small page. A meaningful diagram
@@ -21,8 +22,8 @@ live source and user edits before using [saved decisions](reference/pipeline.md#
   local edit to an existing surface, inspect the affected source and shared consumers, make
   the requested change, and verify the result while preserving surrounding behavior.
 - **A finished file or built site selected for upload.** Use the requested delivery workflow.
-  Minder Publish owns transfer, access and links. When Publish delegated authoring, return
-  the verified artifact to that workflow for delivery.
+  When Minder Publish is selected, it owns transfer, access and links. Return a verified
+  artifact to the delivery workflow that delegated its authoring.
 - **Material offered to develop the specialist.** Use [Source Intake](../../docs/SOURCE-INTAKE.md)
   for feedback or sources meant to improve Web Studio's durable practice.
 

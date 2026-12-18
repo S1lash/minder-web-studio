@@ -1,0 +1,75 @@
+{
+  "_format": 1,
+  "_doc": "Literal accessibility and implementation findings. Confirm advisory signals in the relevant rendered or project context.",
+  "regexRules": [
+    {
+      "id": "h-screen",
+      "severity": "warn",
+      "on": [
+        "css",
+        "html"
+      ],
+      "pattern": "\\bh-screen\\b|height:\\s*100vh\\b|min-height:\\s*100vh\\b",
+      "message": "Check the actual viewport behavior where mobile browser controls change the available height."
+    },
+    {
+      "id": "full-vw",
+      "severity": "warn",
+      "on": [
+        "css",
+        "html"
+      ],
+      "pattern": "\\b100vw\\b|\\bw-screen\\b",
+      "message": "Check surrounding layout for unintended overflow when viewport width includes the scrollbar."
+    },
+    {
+      "id": "css-import",
+      "severity": "warn",
+      "on": [
+        "css"
+      ],
+      "pattern": "@import\\b",
+      "message": "Check whether this import adds a blocking network dependency in the delivered CSS."
+    },
+    {
+      "id": "positive-tabindex",
+      "severity": "block",
+      "on": [
+        "html"
+      ],
+      "pattern": "tabindex=[\"']?[1-9]",
+      "message": "Positive tabindex breaks natural tab order. Use only 0 or -1."
+    },
+    {
+      "id": "innerHTML-dynamic",
+      "severity": "warn",
+      "on": [
+        "js"
+      ],
+      "pattern": "\\.innerHTML\\s*=\\s*(?!['\"`]\\s*['\"`])",
+      "message": "Review whether this HTML assignment can receive untrusted content."
+    },
+    {
+      "id": "inline-onclick",
+      "severity": "warn",
+      "on": [
+        "html"
+      ],
+      "pattern": "\\son(click|load|error|mouseover)=",
+      "message": "Check the project content security policy and how this handler receives its data."
+    }
+  ],
+  "markup": {
+    "requireImgAlt": true,
+    "requireImgDimensions": true,
+    "requireLabelFor": true,
+    "severity": "block",
+    "note": "Literal image checks and recognizable names in standalone HTML. Verify actual accessible names and layout in the browser."
+  },
+  "contrast": {
+    "textMin": 4.5,
+    "largeMin": 3.0,
+    "uiMin": 3.0,
+    "note": "Role-specific contrast for declared pairs. Rendering is needed for dynamic backdrops and real component states."
+  }
+}

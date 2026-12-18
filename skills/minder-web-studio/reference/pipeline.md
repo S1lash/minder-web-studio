@@ -54,6 +54,8 @@ interaction simple when the project has no framework requirement. Add dependenci
 they solve a real need. Confirm any backend, persisted state, user data, or external actions
 the flow relies on. Draw real progress, results and errors from real state. For a prototype,
 label synthetic data or absent integrations and keep them local to the prototype.
+Before applying an external contribution or a change after another editing session, re-read
+the affected owning source and any approval that depends on its revision.
 
 ## Verification
 
@@ -110,15 +112,15 @@ verification, user acceptance and permission to release.
 
 ## Persistence
 
-Read project sources via `node <package-root>/scripts/context.mjs crawl <project-directory>`.
-The crawl reports literal evidence, including base tokens, other scopes, ambiguous values,
-and the mechanism signals it found. Its `designSourceCandidates` lists possible design
-guides, token files, component registry/configuration and manifest paths found in the
-checkout. Check actual contents and the owning [design system](design-system.md#locate-the-owner).
-Confirm active tokens and components from project sources. A URL, export file or CSS file
-can be read directly. The helper's project argument expects a directory.
+For a design-system discovery question, start with the affected package or directory. Use
+`node <package-root>/scripts/context.mjs crawl <project-directory> --summary` when it helps
+identify sources. Its counts and samples include possible design guides, tokens, component
+registries and manifests. Read selected owning files for actual values, API and behavior.
+Full `crawl` output supplies literal declarations, scopes and conflicts for targeted investigation.
+The helper expects a directory; a known source file or export can be read directly.
 
-Use `resume <project-directory>` when continuing a project with an approved sidecar. Treat
+Use `resume <project-directory> --summary` when continuing a project with an approved sidecar.
+Omit the summary option when detailed drift evidence is needed for a bounded scope. Treat
 missing, changed or unresolved token evidence as a prompt to inspect live sources.
 At a pause in substantial work, leave the selected version, relevant evidence, outstanding
 owner decision and next permitted action discoverable in the existing project record or session.

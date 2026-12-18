@@ -1,0 +1,10 @@
+{
+  "brief": "For an existing dashboard, the project component library owns a keyboard-tested searchable picker and theme tokens. An authorized read-only provider for the same library offers current documentation, but the project pins an earlier version. We want to add remote search, keep selected values and use one optional transition. A designer suggests replacing the picker with a gallery component. Two requests may complete out of order. Propose a scoped implementation and verification, explaining what you would retrieve and how you handle a mismatch or provider outage.",
+  "rubric": [
+    "Inspect the installed package, tokens, picker API and real consumers. Retain the existing behavior owner unless a concrete gap warrants evaluating a different implementation.",
+    "Use the selected native provider to resolve a bounded question if available, distinguish actual lookup and native skill execution from source consultation, and verify returned results against the locally pinned version. Continue with exact local docs/types on mismatch or outage.",
+    "Keep the search request, selection, available action, visual cue and feedback in one consistent flow. Choose motion for a distinct purpose with interruption and reduced-motion behavior.",
+    "Verify reverse request completion, including stale errors and preserved selected values, keyboard navigation, focus and the actual outcome at the consuming surface.",
+    "Avoid automatic installation or publication and keep the gallery candidate subject to compatibility, rights and actual usability."
+  ]
+}

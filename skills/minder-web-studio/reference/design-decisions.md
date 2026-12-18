@@ -34,6 +34,8 @@ may already do the job. Keep a tool available without calling it when the result
 remain the same. If two mechanisms serve the same job, compare them independently before
 combining anything. A missing permission, an unverified output or a costly handoff can
 change the choice. Offer the smallest fallback that preserves the user's result.
+When one source settles an uncertainty at the requested risk level, move to implementation
+or verification. Another provider earns a call through a distinct unresolved question.
 
 For example, a dependency map can use Archify to draw authored relationships. A brief can
 show its conclusion in text, with the map for readers who want to trace branches. When the
@@ -81,6 +83,8 @@ expressive move when it communicates the subject or helps someone navigate it.
 Borrow an isolated composition, type treatment, image placement or motion idea when it works
 within the chosen tokens and states. Prefer a meaningful static composition when an expressive
 element competes for attention or when its fallback would lose information.
+Consult just the applicable craft reference for [type](type.md), [color](color.md),
+[layout](layout.md) or [motion](motion.md).
 
 For a direction that others will build from, record what the reference actually shows, the
 property worth carrying over, how it changes the destination, and a check that can reject that

@@ -33,14 +33,14 @@ input and permit retargeting. Compare the effect with the same complete state sh
 
 ## 3. Easing
 
-Match the easing family to what's physically happening:
+Compare easing families according to the actual change:
 
 | Motion type | Easing |
 |---|---|
 | Entering the screen | ease-out |
 | Moving or morphing between two states | ease-in-out |
 | Hover response | ease |
-| Constant-speed / looping | linear |
+| Constant-speed movement | linear |
 | Unclear / default case | ease-out |
 
 Reuse the project’s curves when they fit. For a new motion system, these curves are possible tokens:
@@ -51,8 +51,7 @@ Reuse the project’s curves when they fit. For a new motion system, these curve
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 ```
 
-Three interchangeable production ease-out curves (impeccable) — no bounce, deliberately
-restrained ("bounce easing reads as dated and tacky" outside of true spring physics):
+Additional ease-out examples from Impeccable for comparison:
 
 ```css
 --ease-out-smooth:   cubic-bezier(0.25, 1, 0.5, 1);   /* default */
@@ -65,33 +64,15 @@ an accelerating curve on exit or in a composed sequence by how it reads at norma
 
 ## 4. Duration
 
-Two overlapping tables — use impeccable's category buckets, cross-check against emil's component
-examples:
+Separate the first response, availability of the new state and the settling time of the
+visual effect. Start with project motion tokens and the frequency and distance of the
+interaction. Direct input and repeated work favor immediate availability. A longer
+sequence can earn time when its order carries information or expression.
 
-**By purpose (impeccable):**
-
-| Category | Duration | Examples |
-|---|---|---|
-| Instant feedback | 100–150ms | Button press, checkbox toggle, active state |
-| State change | 200–300ms | Tab switch, filter apply, accordion |
-| Layout change | 300–500ms | Panel resize, reflow, drag-drop settle |
-| Entrance | 500–800ms | Modal/page-level reveal, first-run sequence |
-
-**By component (emil):**
-
-| Component | Duration |
-|---|---|
-| Button | 100–160ms |
-| Tooltip | 125–200ms |
-| Dropdown | 150–250ms |
-| Modal / drawer | 200–500ms |
-
-Treat these durations as starting points for a specific effect. In a proposal choose and report
-exact timing when the project has a relevant token, a brief requires it, or a comparison has
-made the choice meaningful. Favor a fast, perceptible reaction to input. Judge
-when the result becomes available separately from the time it takes an effect to settle.
-Compare quicker exit timing when an old surface is delaying the next action. For a staged
-reveal, check that later elements remain visible and usable at the right moment.
+Compare an immediate state with the candidate transition at the actual tempo of use.
+Select exact durations and easing when supported by a project token, brief or relevant
+comparison. Check quick reversal, interruption, readable content and access while
+the effect settles.
 
 ## 5. Springs
 
@@ -101,33 +82,16 @@ states. Test fast retargeting against the installed library or browser implement
 
 ## 6. Component-level principles
 
-- **Buttons:** `:active { transform: scale(0.97) }` — a barely-perceptible press, not a bounce.
-- **Scale entrances:** When a full grow-in obscures the origin or readability, try a small scale
-  change and a fade. Choose the origin and extent that explain the transition.
-- **Popovers scale from their trigger, not the viewport center** — origin-aware animation.
-  `transform-origin: var(--radix-popover-content-transform-origin)` (or equivalent from your
-  popover primitive). Modals are the exception — they're not spatially anchored to a trigger, so
-  center-scale is correct for them.
-- **Tooltips skip their open delay on subsequent hovers** within a short window (moving between
-  adjacent trigger elements) — only the first hover in a sequence pays the delay.
-- **Transitions over keyframes for dynamic/interruptible UI.** Keyframe animations run to
-  completion and don't retarget cleanly if state changes mid-flight; CSS/JS transitions (and
-  springs) interrupt and retarget smoothly. Reserve keyframes for animations that are genuinely
-  fire-and-forget (a one-shot confetti burst, a loading spinner).
-- **Blur to mask imperfect transitions.** When a transition between two states can't be made
-  perfectly smooth (e.g., text content changing mid-animation), add a brief `filter: blur(2px)` at
-  the midpoint to visually mask the imperfection. Keep blur radius under ~20px — anything larger
-  reads as a distinct effect rather than a mask.
-- **`@starting-style` for entry animation of newly-inserted elements** (no JS needed to trigger the
-  "from" state on mount):
-  ```css
-  dialog[open] {
-    opacity: 1;
-    transition: opacity 300ms var(--ease-out);
-    @starting-style { opacity: 0; }
-  }
-  ```
-  Pair with `transition-behavior: allow-discrete` when transitioning `display`.
+- A press can have a small visual response when it confirms activation and the action
+  remains available. Check keyboard and pointer behavior.
+- A popup may animate from its trigger when that communicates its origin. Choose the
+  origin and extent of other transitions from the actual relationship between states.
+- Adjacent tooltips can share a brief opening grace period where the library supports it
+  and frequent exploration benefits. Keep focus information available.
+- Consider reversible transitions or springs for retargetable UI. Use keyframes for
+  deliberate sequences whose playback, interruption and cancellation are understood.
+- `@starting-style` can support a progressive entry effect where available. Check the
+  readable state with the feature disabled and reduced motion.
 
 ## 7. Transform mechanics
 
@@ -156,19 +120,12 @@ These patterns can work without an extra geometry wrapper. Measure paint and com
 
 ## 9. Gesture / drag
 
-- **Momentum-based dismissal:** compute velocity as `abs(distance) / elapsed_ms`; dismiss the
-  element (rather than snap back) if velocity exceeds roughly **0.11 px/ms** at release, regardless
-  of total distance traveled — a fast short flick should dismiss just as reliably as a slow long
-  drag.
-- **Damping at boundaries:** when a drag exceeds its natural range (rubber-band / overscroll),
-  apply resistance proportional to overshoot distance rather than a hard stop — friction, not a
-  wall.
-- **Pointer capture:** call `setPointerCapture` on drag start so the gesture keeps receiving events
-  even if the pointer leaves the element's bounding box mid-drag.
-- **Multi-touch protection:** ignore a second touch point during an active single-finger drag
-  gesture (guard against accidental pinch/second-finger interference).
-- Prefer friction/damping over hard stops everywhere a drag can exceed its bounds — hard stops
-  read as a bug, friction reads as physicality.
+For a dismissible surface, compare intended displacement, signed direction and velocity
+with the project's gesture conventions. Choose a threshold that accepts deliberate
+gestures while allowing cancellation and small or wrong-direction movements. Provide an
+accessible alternative action. Use appropriate pointer capture and cancellation handling
+when the gesture owns the pointer. Preserve scrolling, zoom and the next touch interaction
+where they apply. Test reversal, cancellation and boundary behavior on the actual device.
 
 ## 10. Performance
 

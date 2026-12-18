@@ -26,5 +26,6 @@
   for the only way to complete an action.
 
 ## Global Rules
-- Never global resets on `*` — breaks web components and low-priority layers.
+- Apply reviewed reset and box-sizing rules at the appropriate scope. Check native controls,
+  embedded components and cascade layers affected by a reset.
 - Forced Colors Mode: `@media (forced-colors: active)` fallbacks. Never rely on `box-shadow` for borders (invisible in FCM).

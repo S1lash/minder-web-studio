@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-function loadBans() {
-  return JSON.parse(fs.readFileSync(path.join(HERE, '..', 'skills', 'minder-web-studio', 'bans.json'), 'utf8'));
+function loadRules() {
+  return JSON.parse(fs.readFileSync(path.join(HERE, '..', 'skills', 'minder-web-studio', 'static-checks.json'), 'utf8'));
 }
 
 function srgbToLinear(c) {
@@ -111,7 +111,19 @@ function attribute(tag, name) {
   return match ? (match[1] ?? match[2] ?? match[3] ?? match[4]) : null;
 }
 
-function scan(file, bans) {
+function hasImageAttribute(tag, name, extension) {
+  if (attribute(tag, name) !== null) return true;
+  if (extension === '.vue') return new RegExp('\\s(?:v-bind:|:)' + name + '\\s*=').test(tag);
+  if (extension === '.svelte') return new RegExp('\\{\\s*' + name + '\\s*\\}').test(tag);
+  return false;
+}
+
+function hasUnresolvedImageBinding(tag, extension) {
+  return /\{\s*\.\.\./.test(tag) ||
+    (extension === '.vue' && /\s(?:v-bind\s*=|(?:v-bind:|:)\[)/.test(tag));
+}
+
+function scan(file, rules) {
   const text = fs.readFileSync(file, 'utf8');
   const extension = path.extname(file).toLowerCase();
   const isMarkup = markups.has(extension);
@@ -122,7 +134,7 @@ function scan(file, bans) {
   const scripts = scriptMarkup.has(extension) || kind === 'js' ? [{ text: source, offset: 0 }]
     : kind === 'html' ? [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
       .map((match) => ({ text: match[1], offset: match.index + match[0].indexOf('>') + 1 })) : [];
-  for (const rule of bans.regexRules) {
+  for (const rule of rules.regexRules) {
     if (rule.id === 'positive-tabindex') continue;
     const inputs = rule.on.includes(kind) ? [{ text: source, offset: 0 }]
       : rule.on.includes('js') ? scripts : [];
@@ -132,11 +144,6 @@ function scan(file, bans) {
       }
     }
   }
-  for (const match of source.matchAll(/(?:font-family|fontFamily|--font[\w-]*)\s*:\s*([^;}\n]+)/gi)) {
-    const names = match[1].split(',').map((value) => value.trim().replace(/^['"]|['"]$/g, ''));
-    const flagged = bans.fonts.banned.find((font) => names.some((name) => name.toLowerCase() === font.toLowerCase()));
-    if (flagged) add(bans.fonts.severity, 'banned-font', bans.fonts.message + ' (' + flagged + ')', match.index);
-  }
   if (!isMarkup) return findings;
   const markup = eraseComments(source, /<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi);
   const tags = [...markup.matchAll(/<([a-z][\w-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)];
@@ -144,7 +151,7 @@ function scan(file, bans) {
     .map((tag) => attribute(tag[0], 'for') ?? attribute(tag[0], 'htmlFor')).filter(Boolean));
   const ids = new Set(tags.map((tag) => attribute(tag[0], 'id')).filter(Boolean));
   const labels = [...markup.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/gi)];
-  const tabindex = bans.regexRules.find((rule) => rule.id === 'positive-tabindex');
+  const tabindex = rules.regexRules.find((rule) => rule.id === 'positive-tabindex');
   for (const tag of tags) {
     const name = tag[1].toLowerCase();
     const [raw] = tag;
@@ -154,15 +161,17 @@ function scan(file, bans) {
       add(tabindex.severity, tabindex.id, tabindex.message, index);
     }
     if (name === 'img') {
-      if (bans.markup.requireImgAlt && attribute(raw, 'alt') === null && !raw.includes('{...')) {
-        add(bans.markup.severity, 'img-alt', 'Literal image needs alt text or empty alt for decoration.', index);
+      const unresolved = hasUnresolvedImageBinding(raw, extension);
+      if (rules.markup.requireImgAlt && !hasImageAttribute(raw, 'alt', extension)) {
+        if (unresolved) add('warn', 'img-alt-unresolved', 'Check the accessible name supplied by the image bindings.', index);
+        else add(rules.markup.severity, 'img-alt', 'Literal image needs alt text or empty alt for decoration.', index);
       }
-      if (bans.markup.requireImgDimensions && !raw.includes('{...') &&
-          (attribute(raw, 'width') === null || attribute(raw, 'height') === null)) {
+      if (rules.markup.requireImgDimensions && !unresolved &&
+          (!hasImageAttribute(raw, 'width', extension) || !hasImageAttribute(raw, 'height', extension))) {
         add('warn', 'img-dims', 'Verify that the image reserves layout space with dimensions or CSS.', index);
       }
     }
-    if (!bans.markup.requireLabelFor || !['.html', '.htm'].includes(extension) ||
+    if (!rules.markup.requireLabelFor || !['.html', '.htm'].includes(extension) ||
         !['input', 'select', 'textarea'].includes(name)) continue;
     const type = (attribute(raw, 'type') ?? '').toLowerCase();
     if (['hidden', 'submit', 'reset', 'button', 'image'].includes(type)) continue;
@@ -171,20 +180,13 @@ function scan(file, bans) {
     const ariaNames = attribute(raw, 'aria-labelledby')?.trim().split(/\s+/) ?? [];
     if (!wrapped && !labelIds.has(attribute(raw, 'id')) &&
         !attribute(raw, 'aria-label')?.trim() && !ariaNames.some((id) => ids.has(id))) {
-      add(bans.markup.severity, 'field-label', 'Form control has no recognizable label in this HTML file.', index);
+      add(rules.markup.severity, 'field-label', 'Form control has no recognizable label in this HTML file.', index);
     }
-  }
-  for (const tic of bans.copyTics.banned) {
-    const re = new RegExp('\\b' + tic + '\\b', 'g');
-    for (const match of markup.matchAll(re)) add(bans.copyTics.severity, 'copy-tic', 'Review copy: ' + tic, match.index);
-  }
-  for (const match of markup.matchAll(new RegExp(bans.copyTics.labelYearPattern, 'g'))) {
-    add('warn', 'label-year', 'Review whether this label adds meaning.', match.index);
   }
   return findings;
 }
 
-function scanPlan(file, bans) {
+function scanPlan(file, rules) {
   const text = fs.readFileSync(file, 'utf8');
   const color = '(#[\\da-f]{3,8}|(?:rgba?|oklch)\\([^()]+\\))';
   const pair = new RegExp(color + '\\s*(?:on|\\/|→|->)\\s*(?:bg\\s*:\\s*)?' + color, 'gi');
@@ -200,8 +202,8 @@ function scanPlan(file, bans) {
     }
     for (const match of matches) {
       const ratio = contrastRatio(match[1], match[2]);
-      const minimum = role?.startsWith('large') ? bans.contrast.largeMin
-        : role === 'ui' || role === 'non-text' ? bans.contrast.uiMin : bans.contrast.textMin;
+      const minimum = role?.startsWith('large') ? rules.contrast.largeMin
+        : role === 'ui' || role === 'non-text' ? rules.contrast.uiMin : rules.contrast.textMin;
       if (ratio === null) {
         findings.push({ file, line: index + 1, severity: 'warn', rule: 'contrast-unparsed',
           message: 'Verify this pair in the rendered backdrop: ' + match[0] });
@@ -259,9 +261,9 @@ function main() {
   if ((!options.targets.length && !options.plan) || (options.targets.length && !files.size)) {
     throw new Error('No supported source files found. Usage: lint.mjs [--json] [--plan <file>] <file|dir>...');
   }
-  const bans = loadBans();
-  const findings = [...files].flatMap((file) => scan(file, bans));
-  const contrast = options.plan ? scanPlan(path.resolve(options.plan), bans) : { findings: [], checked: 0 };
+  const rules = loadRules();
+  const findings = [...files].flatMap((file) => scan(file, rules));
+  const contrast = options.plan ? scanPlan(path.resolve(options.plan), rules) : { findings: [], checked: 0 };
   findings.push(...contrast.findings);
   report(findings, options.json, files.size, contrast.checked);
   if (findings.some((item) => item.severity === 'block')) return 1;

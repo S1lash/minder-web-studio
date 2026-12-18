@@ -33,3 +33,5 @@ components. For a new recurring pattern, add a representative state to the proje
 verification surface when its consumers need to share or reproduce it. Check a real consuming
 route as well, including the state or failure path that motivated the change. Keep the
 component's supported inputs and behavior intact when extending it.
+For shared foundations across frameworks or wrappers, inspect each adapter's properties, events,
+forms and focus contract. Replay the same relevant outcome in every affected consumer.

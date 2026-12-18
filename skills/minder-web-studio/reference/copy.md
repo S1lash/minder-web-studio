@@ -38,7 +38,7 @@ underneath it.
 
 ## 5. The 3-part error formula
 
-Every error message states, in order:
+For an actionable error, consider which of these details the person needs:
 
 1. **What went wrong** — specific, not generic ("Card declined" not "Something went wrong").
 2. **Why, if knowable** — the actual cause when it can be surfaced safely ("Your card expired last
@@ -49,12 +49,10 @@ Every error message states, in order:
 A message with only part 1 ("Something went wrong") leaves the user with no path forward. A
 message with all three turns a failure into a solvable moment.
 
-## 6. Errors don't apologize
+## 6. Useful error language
 
-Skip "Oops!", "Sorry about that!", "We're bummed too" — these add words without adding
-information and read as filler wrapped around the one thing the user actually needs (what to do
-next). State the problem and the fix plainly. This isn't about being cold; a calm, clear, specific
-error is more reassuring than a chirpy one that doesn't explain anything.
+Match the product voice and the consequence of the failure. State the problem and available
+recovery clearly. An acknowledgement can be appropriate when there has been a meaningful disruption.
 
 ## 7. Explain the empty result
 
@@ -62,7 +60,7 @@ Use the actual reason and available next step from [Data States](interaction-sta
 For example, “No requests match these filters” helps someone decide to change the filters.
 “You’re all caught up” can be sufficient at the end of a queue.
 
-## 8. One term, forever
+## 8. Consistent product terminology
 
 Once a concept has a name in the product, use that exact name everywhere — never alternate
 between synonyms for the same thing across screens ("Workspace" on one page, "Project" on another,
@@ -79,16 +77,13 @@ Headlines carry the primary meaning; supporting copy is one short sentence, not 
 restating the headline in different words. Cut repetition between sections — if two sections are
 making variations of the same point, one of them is unnecessary.
 
-## 10. What NOT to write (cross-reference `bans.json` + `anti-slop.md`)
+## 10. Review specificity and accuracy
 
-- Verify claims that affect decisions, including prices, hours, availability and the timing of
-  future updates. Use an explicit placeholder in a draft, or give a real next step where it helps.
-  Keep unverified facts out of release copy.
-- Common copy tics (`bans.json`) — "Elevate", "Seamless", "Unleash", "Next-Gen", "Empower",
-  "Revolutionize", "Supercharge", "Game-Changer" and equivalents — these are AI-default filler that
-  say nothing specific about the actual product.
-- `LABEL // YEAR` heading conventions ("SYSTEM // 2024") — a stylistic tic, not real typography or
-  real information.
-- Banned UX filler phrases — "Scroll to explore", "Swipe down" paired with a bouncing chevron.
-  Good content and clear affordances pull users forward without instructional captions telling them
-  to scroll.
+Verify claims that affect decisions, including prices, hours, availability and update timing.
+Use an explicit placeholder in a draft or a real next step. Review broad promises and
+decorative labels in the context of their meaning. A familiar word can be the right choice
+when it describes the product, approved voice or action.
+
+Use guidance or onboarding prompts when they help the reader discover a needed interaction.
+Check whether a label, content cue or conventional affordance is enough. Apply the relevant
+[visual critique](anti-slop.md) alongside the real content.

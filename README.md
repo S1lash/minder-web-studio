@@ -5,6 +5,9 @@ reviews, recaps and explainers, and helps design and verify larger websites and 
 It grounds the design in the task, compares material alternatives, and verifies the result.
 The [studio](skills/minder-web-studio/SKILL.md) selects [specialists](skills/minder-web-studio/reference/sources.md#match-the-job)
 for decisions that benefit from their original workflows. They remain separately installed.
+Each project owns its [design system](skills/minder-web-studio/reference/design-system.md),
+and the optional [component sources](skills/minder-web-studio/reference/component-sources.md)
+cover multiple frameworks and native agent interfaces.
 For consequential changes, the studio seeks an independent walkthrough and checks findings
 against the running interface. A new session can resume from the project's selected work.
 
@@ -34,9 +37,7 @@ Open a fresh session. Invoke `/minder:web-studio` for authoring and interface wo
 `CLAUDE_CONFIG_DIR` when set. It writes the Claude entries from the portable skills and
 installs their relative resources together.
 
-For an installed 1.0.0 marketplace build, remove that plugin in the scope where you
-installed it as part of the switch, then use the script above. Run one installation
-mode per runtime.
+Run one installation mode per runtime.
 
 ### Codex
 
@@ -66,13 +67,15 @@ resources and helper scripts. Use Node 22 or later for the helper and maintainer
 Switch the shared checkout to the desired release. Run `node scripts/install-claude.mjs`
 again for Claude Code and keep the Codex links aimed at the shared checkout. Start fresh
 sessions to pick up the version. For Claude, `node scripts/install-claude.mjs --check`
-verifies the current entries against the checkout.
+verifies the current entries and installed package contents against the checkout.
 
 ## Project state and verification
 
 Follow the target project's storage rules. The personal project index and design memory are
 optional. See the [pipeline](skills/minder-web-studio/reference/pipeline.md) for the working
 contract and [maintainer notes](docs/README.md) for tests.
+For bounded source discovery, use `node scripts/context.mjs crawl <project-directory> --summary`
+from the package root. The full crawl retains detailed literal evidence for investigation.
 
 The original work is licensed under [MIT](LICENSE). See [Attribution](ATTRIBUTION.md) for
 the license and notice files associated with adapted material.

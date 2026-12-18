@@ -6,11 +6,14 @@ Use the project's accessibility requirements. For web content, consult the appli
 [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/) and check the behavior in the affected states.
 
 ## Structure & Semantics
-- All content inside landmarks (`<header>`, `<main>`, `<nav>`, `<footer>`, `<aside>`). No content floating outside.
-- `<h1>`–`<h6>` in sequential hierarchy — never skip levels, never fake headings with styled divs.
-- Prefer native HTML over ARIA: `<button>` over `<div role="button">`, `<dialog>` over custom modals, `<nav>` over `<div role="navigation">`.
-- Never redundant ARIA (`<ul role="list">`, `<button role="button">`).
-- `<label for="id">` with explicit association — never `placeholder` or `title` as the accessible name.
+- Use meaningful headings, landmarks and native semantics appropriate to the assembled page.
+- Prefer tested native or project primitives for controls, navigation and dialogs. Use explicit
+  ARIA to supply required semantics or restore them for a demonstrated platform behavior, such as
+  [list semantics in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+- Associate visible labels using explicit or wrapping labels where supported. Give every
+  control a meaningful accessible name in its actual context.
+- Set the [language of the page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)
+  and language changes where applicable. Verify direction and localized labels.
 - Native `disabled` suppresses activation. Use `aria-disabled` when discoverability in the
   focus order matters and the control can communicate why it is unavailable. Implement the
   activation guard separately and test keyboard, pointer and form submission paths that
@@ -19,12 +22,14 @@ Use the project's accessibility requirements. For web content, consult the appli
 ## Focus & Keyboard
 - `:focus-visible` for custom focus rings — **never remove outline without replacement**. This is a blocker, not a suggestion.
 - Never positive `tabindex` values — they break natural tab order. Only `0` (add to flow) or `-1` (programmatic focus).
-- Custom interactive elements: `Enter` → `keydown`, `Space` → `keyup` (matches native `<button>` behavior).
+- Preserve the native or component widget's [keyboard pattern](https://www.w3.org/WAI/ARIA/apg/patterns/).
+  A custom button supports Enter and Space activation; other widgets have their own contracts.
 - Skip links for long pages: anchor to `<main>` with `tabindex="-1"` on target.
 - Never alter focus flow with CSS reordering (`order`, `grid` placement) without matching DOM order.
 
 ## Modals & Dialogs
-- Use `<dialog>.showModal()` — automatically traps focus and makes outside content inert. **Never implement custom focus traps** for native modal dialogs.
+- Native `<dialog>.showModal()` provides modal behavior when appropriate. Reuse the project's
+  established accessible dialog implementation when it meets the contract.
 - For a custom modal, make the background inert and verify focus on open, while it is open,
   and on return. Keep background actions available for non-modal overlays.
 
@@ -32,8 +37,8 @@ Use the project's accessibility requirements. For web content, consult the appli
 - At AA, check 4.5:1 for normal text, 3:1 for large text (≥18pt or ≥14pt bold), and
   3:1 for relevant visual information identifying controls, states and essential graphics.
 - Never color as the sole state indicator (error = red + icon + text, not just red).
-- `prefers-contrast: more` — test that the design doesn't break under forced high contrast.
-- `@media (forced-colors: active)` fallbacks — never rely on `box-shadow` for borders in Forced Colors Mode.
+- Check preferred increased contrast where supported. Test forced-colors behavior separately,
+  including borders and focus cues independent of shadows.
 
 ## Live Regions
 - `aria-live="assertive"` only for critical/time-sensitive announcements (data loss, session timeout). Everything else `"polite"`.
@@ -67,5 +72,4 @@ that controls and focused elements remain reachable.
   or enlarged within applicable requirements.
 
 ## Typographic Readability
-- Body text max ~65 characters (`max-w-[65ch]`).
-- `text-wrap: balance` for headlines, `text-wrap: pretty` for body text — never apply either on `*`.
+- Check reading measure, wrapping and spacing for the content's actual language and user needs.

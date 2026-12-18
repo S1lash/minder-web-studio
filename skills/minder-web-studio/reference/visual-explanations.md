@@ -7,13 +7,14 @@ Give essential meaning in nearby text and verify one real question against the s
 
 ## Decide what Archify should provide
 
-Minder Web Studio owns the content, reading order, typography and page. Archify can produce a
-diagram or a viewer when layout, relationships, or exploration benefit from it. Give the
-renderer the smallest relevant set of nodes, edges and labels.
+Minder Web Studio owns the content, reading order, typography and page. Choose a representation
+that serves that question. An existing project renderer or simple native figure may suffice.
+Archify can supply layout or exploration when those capabilities add distinct value or are
+requested. Give the selected renderer the smallest relevant set of nodes, edges and labels.
 
 - When one outcome or short path is the whole question, use a compact figure, a comparison,
   or an ordered sequence. A readable inline export can carry the answer.
-- When branches, routes, states or dependencies need exploration, use the installed tool's
+- When branches, routes, states or dependencies need exploration, consider the selected tool's
   verified interactive output. For a reading page, embed it inline. Make it visible when it
   carries the main answer. Use a named in-page disclosure when it is optional. Keep a short
   explanation next to it and verify the viewer in the actual page.

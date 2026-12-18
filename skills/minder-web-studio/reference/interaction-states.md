@@ -36,6 +36,10 @@ when the action can be rejected or delivered more than once.
 - **Error or partial result.** Keep usable input and results where safe. Locate recovery near
   the affected work and explain what can be retried or corrected. Use [Copy](copy.md) for wording.
 
+When a filter, retry or navigation can overlap requests, preserve the identity of the current
+query and selection. Ensure late success or failure affects only its own context. Verify
+opposite completion order and the actual eligibility, displayed state and focus.
+
 Use the same product state for controls that edit or display it. Exercise the normal path and
 the failure, return, or reversal that could cause the largest realistic error. Verify the effect
 on actual selection or records as well as the feedback. An available action needs a working

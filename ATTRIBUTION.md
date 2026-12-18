@@ -50,3 +50,6 @@ applicable terms and the included attribution files apply when redistributing it
 
 The distributed samples use authored HTML and synthetic content. Each separately installed
 tool is distributed under its own license.
+The [component sources](skills/minder-web-studio/reference/component-sources.md) link to
+public provider workflows and documentation. A selected provider's code and assets carry
+their own applicable terms.

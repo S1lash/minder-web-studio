@@ -29,7 +29,8 @@ for diagrams. Both use the tool's existing public interface.
   [Component sources](../skills/minder-web-studio/reference/component-sources.md) provides optional
   discovery across ecosystems. Each project owns its own system and foundation.
 - **Static helpers.** The frontend lint checks bounded literal findings and declared contrast
-  pairs. The context helper reports sources, theme scopes, collisions and unresolved tokens.
+  pairs. The context helper reports sources, theme scopes, collisions and unresolved tokens,
+  with counts and samples for a bounded discovery pass.
   A browser or project interaction test verifies effects resulting from user actions.
 - **State.** The project retains applicable decisions and artifacts under its approved storage
   policy. The optional personal index has a separate scope. Its writer serializes updates

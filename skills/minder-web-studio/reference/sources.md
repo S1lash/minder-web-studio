@@ -19,8 +19,13 @@ freedom, expected output and the check its consumer will perform. Invoke the reg
 skill or open its actual entry, follow relevant resources and run its native tools. A text
 workflow can change the composition or recommendation. Inspect what it produced in the
 assembled page or flow. Retain the source version or revision, the result used or declined
-and why in the existing [plan or session](pipeline.md#scope-and-design-plan). A reference
-read, bundled adaptation or renderer run alone cannot establish execution of a skill.
+and why in the existing [plan or session](pipeline.md#scope-and-design-plan). Distinguish
+documentation consulted, a native skill followed, a provider tool called, and the observed
+result in the consuming surface. A reference read alone establishes source consultation.
+
+When combining providers, assign one question and deliverable to each. Review permissions
+and inputs before each handoff. Reconcile the output with the project's owned state, tokens
+and behavior. Stop when the decisions and their checks are sufficiently grounded.
 
 If a required step exceeds permissions or is unavailable, stop that step, explain the gap
 and continue permitted work. Identify any substitute as such. For an explicitly requested

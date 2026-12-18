@@ -53,6 +53,43 @@ function currentTarget(link) {
   return target;
 }
 
+function renderSkillName(body, slug, command) {
+  const name = new RegExp('^name: ' + slug + '$', 'm');
+  if (!body.split('---', 2)[1]?.match(name)) throw new Error('Missing portable skill name: ' + slug);
+  return body.replace(name, 'name: ' + command);
+}
+
+function verifySnapshot() {
+  const names = new Map(Object.entries(commands).map(([slug, command]) => [
+    path.join('skills', slug, 'SKILL.md'), { slug, command },
+  ]));
+  const fail = (relative) => {
+    throw new Error('Managed snapshot differs at ' + path.join(snapshot, relative) + '. Preserve the changed snapshot before replacing it.');
+  };
+  function visit(relative) {
+    const original = path.join(source, relative);
+    const installed = path.join(snapshot, relative);
+    const metadata = fs.lstatSync(installed, { throwIfNoEntry: false });
+    if (fs.lstatSync(original).isDirectory()) {
+      if (!metadata?.isDirectory()) fail(relative);
+      const children = fs.readdirSync(original).sort();
+      if (JSON.stringify(children) !== JSON.stringify(fs.readdirSync(installed).sort())) fail(relative);
+      for (const child of children) visit(path.join(relative, child));
+      return;
+    }
+    if (!metadata?.isFile()) fail(relative);
+    const name = names.get(relative);
+    const expected = name
+      ? Buffer.from(renderSkillName(fs.readFileSync(original, 'utf8'), name.slug, name.command))
+      : fs.readFileSync(original);
+    if (!expected.equals(fs.readFileSync(installed))) fail(relative);
+  }
+  if (!fs.lstatSync(snapshot, { throwIfNoEntry: false })?.isDirectory() ||
+      JSON.stringify([...payload].sort()) !== JSON.stringify(fs.readdirSync(snapshot).sort())) fail('');
+  for (const relative of payload) visit(relative);
+  if (contentDigest() !== path.basename(snapshot)) throw new Error('Checkout changed during installation. Retry from a stable checkout.');
+}
+
 function buildSnapshot() {
   if (fs.existsSync(snapshot)) return;
   const staging = fs.mkdtempSync(path.join(store, '.build-'));
@@ -61,9 +98,7 @@ function buildSnapshot() {
     for (const [slug, command] of Object.entries(commands)) {
       const entry = path.join(staging, 'skills', slug, 'SKILL.md');
       const body = fs.readFileSync(entry, 'utf8');
-      const name = new RegExp('^name: ' + slug + '$', 'm');
-      if (!body.split('---', 2)[1]?.match(name)) throw new Error('Missing portable skill name: ' + slug);
-      fs.writeFileSync(entry, body.replace(name, 'name: ' + command));
+      fs.writeFileSync(entry, renderSkillName(body, slug, command));
     }
     fs.renameSync(staging, snapshot);
   } finally {
@@ -118,12 +153,14 @@ function main() {
       const changes = pendingChanges();
       if (changes.length) {
         buildSnapshot();
+        verifySnapshot();
         updateLinks(changes);
       }
     } finally {
       fs.rmdirSync(lock);
     }
   }
+  verifySnapshot();
   console.log('Claude Code: ' + entries.map(entry => '/' + entry.command).join(', '));
 }
 

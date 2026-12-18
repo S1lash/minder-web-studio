@@ -31,14 +31,14 @@ test('normal lint commands scan the first and sole target', (t) => {
   assert.match(run('lint.mjs', issue, good).stdout, /full-vw/);
 });
 
-test('taste suggestions leave approved baseline files eligible', (t) => {
+test('literal checks allow valid typography, black and audience-specific copy', (t) => {
   const file = fixture(t);
   const css = file('brand.css', 'body { color: #000; font-family: Inter, sans-serif; }');
   const code = file('strings.js', 'export const label = "Inter";');
-  const result = run('lint.mjs', '--json', css, code);
+  const html = file('copy.html', '<h1>Elevate</h1><p>SYSTEM // 2026</p>');
+  const result = run('lint.mjs', '--json', css, code, html);
   assert.equal(result.status, 0);
-  assert.deepEqual(JSON.parse(result.stdout).map(({ file, rule }) => [file, rule]).sort(),
-    [[realpathSync(css), 'banned-font'], [realpathSync(css), 'pure-black']]);
+  assert.deepEqual(JSON.parse(result.stdout), []);
 });
 
 test('lint reports requested checks that cannot run and uses the declared contrast role', (t) => {
@@ -65,6 +65,20 @@ test('lint detects literal JSX image and focus issues and a simple unlabeled HTM
   assert.equal(result.status, 1);
   assert.deepEqual(JSON.parse(result.stdout).map(({ rule }) => rule).sort(),
     ['field-label', 'img-alt', 'img-dims', 'positive-tabindex']);
+});
+
+test('image checks recognize Vue bindings and Svelte attribute shorthand', (t) => {
+  const file = fixture(t);
+  const vue = file('picture.vue', '<template><img :src="photo" v-bind:alt="description" :width="w" :height="h"></template>');
+  const svelte = file('picture.svelte', '<img {src} {alt} {width} {height}>');
+  const unresolved = file('bound.vue', '<template><img v-bind="picture"></template>');
+  const missing = file('missing.vue', '<template><img :src="photo" :width="w" :height="h"></template>');
+  const supported = run('lint.mjs', '--json', vue, svelte, unresolved);
+  assert.equal(supported.status, 0);
+  assert.deepEqual(JSON.parse(supported.stdout).map(({ rule }) => rule), ['img-alt-unresolved']);
+  const invalid = run('lint.mjs', '--json', missing);
+  assert.equal(invalid.status, 1);
+  assert.deepEqual(JSON.parse(invalid.stdout).map(({ rule }) => rule), ['img-alt']);
 });
 
 test('crawl keeps base, conditional, and unrecognized theme evidence distinct', (t) => {
@@ -111,6 +125,29 @@ test('crawl surfaces design system source candidates across ecosystems without c
     ['storybook-manifest', 'manifests/components.json'],
     ['tokens', 'theme.tokens.json'],
   ].sort());
+});
+
+test('summary preserves discovery counts and bounds output while full evidence remains available', (t) => {
+  const file = fixture(t);
+  const source = Array.from({ length: 2000 }, (_, index) => `--item-color-${index}: #123456;`).join('');
+  const root = join(file('theme.css', ':root{' + source + '}'), '..');
+  file('DESIGN.md', '# Guide');
+  const full = JSON.parse(run('context.mjs', 'crawl', root).stdout);
+  const result = run('context.mjs', 'crawl', root, '--summary');
+  assert.equal(result.status, 0);
+  const summary = JSON.parse(result.stdout);
+  assert.equal(full.declarations.length, 2000);
+  assert.equal(summary.declarations.count, 2000);
+  assert.equal(summary.tokenNames.color.count, 2000);
+  assert.equal(summary.designSourceCandidates.count, 1);
+  assert.ok(summary.tokenNames.color.sample.length < 2000);
+  assert.ok(result.stdout.length < 5000);
+
+  mkdirSync(join(root, '.minder-web-studio'));
+  file('.minder-web-studio/design-system.md', '--item-color-0: #ff0000\n');
+  const resumed = JSON.parse(run('context.mjs', 'resume', root, '--summary').stdout);
+  assert.equal(resumed.drift.count, 1);
+  assert.equal(resumed.context.declarations.count, 2000);
 });
 
 test('resume surfaces changed and removed tokens and ignores nested symlinks', (t) => {
@@ -200,4 +237,9 @@ test('Claude installation renders family commands and preserves an unrelated ent
   assert(existsSync(join(realpathSync(review), '../minder-web-studio/reference/motion.md')));
   assert.equal(install('--check').status, 0);
   assert.equal(install().status, 0);
+  const altered = join(main, 'reference/design-system.md');
+  writeFileSync(altered, 'changed snapshot\n');
+  assert.equal(install('--check').status, 1);
+  assert.equal(install().status, 1);
+  assert.equal(readFileSync(altered, 'utf8'), 'changed snapshot\n');
 });

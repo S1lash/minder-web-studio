@@ -8,7 +8,7 @@ const { chromium } = require(process.env.MINDER_WEB_STUDIO_PLAYWRIGHT || 'playwr
 const server = createServer(async (request, response) => {
   try {
     const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
-    if (!['/queue.html', '/detail.html'].includes(pathname)) {
+    if (!['/queue.html', '/detail.html', '/search.html'].includes(pathname)) {
       response.writeHead(404).end();
       return;
     }
@@ -78,7 +78,6 @@ try {
       reopenedFilter, reopenedSelection, reopenedActionDisabled, reopenedConfirmation, reopenedRows });
     await page.close();
   }
-  console.log(JSON.stringify(tests, undefined, 2));
   const [good, brokenReturn, brokenScope, brokenAvailability, tabOnly, sharedSelection] = tests;
   const cleanAction = test => test.reopenedSelection === 0 && test.reopenedActionDisabled &&
     test.reopenedConfirmation === '';
@@ -98,6 +97,48 @@ try {
       brokenScope.confirmationScope !== 'Confirm requests: A, B') {
     throw new Error('The control and intentionally broken cases did not separate as expected');
   }
+  const searchTests = [];
+  for (const variant of ['current-query', 'stale']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const url = new URL('/search.html', queue);
+    url.searchParams.set('variant', variant);
+    await page.goto(url.href);
+    const search = page.getByRole('searchbox', { name: 'Search' });
+    const results = page.getByRole('listbox', { name: 'Results' });
+    const apply = page.getByRole('button', { name: 'Apply selection' });
+    async function deliver(query, response) {
+      await page.evaluate(({ query, response }) => window.deliverSearchResult(query, response), { query, response });
+    }
+    await search.fill('a');
+    await search.fill('ab');
+    await deliver('ab', { items: ['Current item'] });
+    await results.selectOption('Current item');
+    await deliver('a', { items: ['Previous item'] });
+    const keptSelection = await results.inputValue() === 'Current item' && await apply.isEnabled();
+    const renderedItems = await results.getByRole('option').allTextContents();
+    await search.fill('c');
+    await search.fill('cd');
+    await deliver('cd', { items: ['Latest item'] });
+    await deliver('c', { error: true });
+    const keptFocus = await search.evaluate(element => document.activeElement === element);
+    const ignoredStaleError = await page.locator('#status').textContent() === 'Choose a result.';
+    if (ignoredStaleError) {
+      await results.focus();
+      await page.keyboard.press('ArrowDown');
+      await apply.focus();
+      await page.keyboard.press('Enter');
+    }
+    searchTests.push({ variant, keptSelection, renderedItems, keptFocus, ignoredStaleError,
+      applied: await page.locator('#output').textContent() });
+    await page.close();
+  }
+  const [current, stale] = searchTests;
+  if (!current.keptSelection || current.renderedItems.join() !== 'Current item' ||
+      !current.keptFocus || !current.ignoredStaleError || current.applied !== 'Selected: Latest item' ||
+      stale.keptSelection || stale.renderedItems.join() !== 'Previous item' || stale.ignoredStaleError) {
+    throw new Error('Current and stale search results did not separate as expected');
+  }
+  console.log(JSON.stringify([...tests, ...searchTests], undefined, 2));
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
